@@ -1,0 +1,1003 @@
+PRODUCT REQUIREMENTS DOCUMENT (PRD)
+Project: Sahil Gaund Futuristic AI/ML Portfolio Website
+Version: 1.0
+Owner: Sahil Gaund
+Website Type: Personal Portfolio Website
+Theme Reference: Existing landing page HTML — futuristic holographic particle universe, dark cinematic interface, glassmorphism HUD panels, Three.js background, scanlines, vignette, and sci-fi operating-system style.
+
+==================================================
+1. PRODUCT SUMMARY
+==================================================
+
+This product is a futuristic personal portfolio website for Sahil Gaund, designed to showcase his skills, projects, certifications, GitHub repositories, and professional profile as an AI/ML Engineer, Data Analyst, and Python Developer.
+
+The website should not look like a normal portfolio. It must feel like a premium AI operating system or futuristic command center. The existing landing page already has a strong dark holographic theme with Three.js particles, glass panels, scanlines, vignette overlays, and sci-fi HUD controls. The rest of the website must follow the same visual identity.
+
+The portfolio content will be based on Sahil Gaund’s real profile data, including his GitHub, LinkedIn, AI/ML certifications, virtual internships, and projects such as AstroVision, NASA Space Dashboard, Bank Customer Churn Prediction, Smart Loan Risk System, AI Spam Detection System, ScamShield, and HHS Unaccompanied Alien Children Program. :contentReference[oaicite:0]{index=0} :contentReference[oaicite:1]{index=1}
+
+==================================================
+2. PRODUCT VISION
+==================================================
+
+Create a world-class futuristic portfolio that positions Sahil Gaund as a serious AI/ML and Data Analytics learner who builds real-world projects.
+
+The website should communicate:
+
+- Strong interest in AI/ML
+- Data Analytics capability
+- Python project-building skills
+- Space-tech and futuristic project identity
+- GitHub activity
+- Certifications and learning progress
+- Internship readiness
+
+The website should make recruiters feel that Sahil is not just learning theory but actively building projects.
+
+==================================================
+3. PRODUCT GOALS
+==================================================
+
+Primary Goals:
+
+1. Build a premium personal brand website for Sahil Gaund.
+2. Showcase AI/ML, Data Analytics, Python, and Space-Tech projects.
+3. Present certifications and virtual internships professionally.
+4. Provide easy access to GitHub and LinkedIn.
+5. Help Sahil apply for internships and project opportunities.
+6. Create a memorable first impression through futuristic UI.
+7. Make the website responsive, fast, and deployable.
+
+Secondary Goals:
+
+1. Improve recruiter trust.
+2. Improve portfolio presentation quality.
+3. Make project browsing easy.
+4. Highlight technical growth.
+5. Support future resume and GitHub integration.
+
+==================================================
+4. TARGET AUDIENCE
+==================================================
+
+Primary Audience:
+
+1. Recruiters
+2. Internship hiring managers
+3. Data Analytics teams
+4. AI/ML mentors
+5. College evaluators
+6. GitHub visitors
+7. LinkedIn visitors
+
+Secondary Audience:
+
+1. Fellow developers
+2. Project collaborators
+3. Hackathon teams
+4. Technical communities
+
+==================================================
+5. USER PERSONAS
+==================================================
+
+Persona 1: Recruiter
+
+Goal:
+Quickly understand Sahil’s skills, projects, and internship readiness.
+
+Needs:
+- Clear role identity
+- Featured projects
+- Skills summary
+- Certifications
+- Resume access
+- Contact options
+
+Persona 2: Technical Evaluator
+
+Goal:
+Evaluate project quality and technical direction.
+
+Needs:
+- GitHub links
+- Project descriptions
+- Tech stack tags
+- Machine learning/data analytics focus
+- Evidence of practical work
+
+Persona 3: Mentor / Collaborator
+
+Goal:
+Understand Sahil’s learning path and potential.
+
+Needs:
+- About section
+- Skills
+- Certifications
+- Project categories
+- Contact information
+
+==================================================
+6. BRAND POSITIONING
+==================================================
+
+Portfolio Identity:
+
+“Sahil.OS — AI Portfolio Interface”
+
+Brand Feel:
+
+- Futuristic
+- Technical
+- Cinematic
+- Intelligent
+- Premium
+- Recruiter-friendly
+- Space-tech inspired
+- Data-driven
+
+Core Message:
+
+“Building Intelligent Systems with Data, AI & Space-Tech”
+
+Supporting Message:
+
+“I’m Sahil Gaund, an AI/ML and Data Analytics learner building real-world machine learning systems, analytics dashboards, and futuristic AI-powered web experiences.”
+
+==================================================
+7. DESIGN DIRECTION
+==================================================
+
+The website must follow the uploaded landing page theme.
+
+Visual Style:
+
+- Dark cosmic background
+- Holographic particle universe
+- Glassmorphism cards
+- HUD-style panels
+- Neon glow borders
+- Scanline overlay
+- Vignette overlay
+- Futuristic mono labels
+- Smooth animations
+- Cinematic spacing
+- Premium hover effects
+
+Primary Theme Keywords:
+
+- AI operating system
+- Futuristic command center
+- Holographic portfolio
+- Space-tech dashboard
+- Developer intelligence interface
+
+Do NOT make:
+
+- Basic white portfolio
+- Simple card layout
+- Generic student website
+- Colorful beginner template
+- Overcrowded layout
+
+==================================================
+8. CORE WEBSITE PAGES
+==================================================
+
+Required Pages:
+
+1. Home
+2. About
+3. Projects
+4. Skills
+5. Certifications
+6. GitHub
+7. Resume
+8. Achievements
+9. Contact
+
+==================================================
+9. PAGE-BY-PAGE REQUIREMENTS
+==================================================
+
+--------------------------------------------------
+9.1 HOME PAGE
+--------------------------------------------------
+
+Route:
+/ 
+
+Purpose:
+Create a powerful first impression.
+
+Main Sections:
+
+1. Hero Section
+2. HUD Stats
+3. Featured Project Preview
+4. Skills Preview
+5. CTA to Projects and Contact
+
+Hero Content:
+
+Title:
+Building Intelligent Systems with Data, AI & Space-Tech
+
+Subtitle:
+I’m Sahil Gaund, an AI/ML and Data Analytics learner building real-world machine learning systems, analytics dashboards, and futuristic AI-powered web experiences.
+
+Primary CTA:
+View Projects
+
+Secondary CTA:
+Connect on LinkedIn
+
+HUD Stats:
+- 20+ Certifications
+- 20+ GitHub Projects
+- AI/ML + Data Analytics
+- Python | ML | Visualization
+
+Design Requirements:
+
+- Use Three.js particle background
+- Keep full-screen cinematic layout
+- Glassmorphism header
+- Neon status indicator
+- Smooth animated text reveal
+- CTA buttons with hover glow
+- Mobile responsive
+
+--------------------------------------------------
+9.2 ABOUT PAGE
+--------------------------------------------------
+
+Route:
+/about
+
+Purpose:
+Explain Sahil’s background, learning journey, and professional focus.
+
+Content:
+
+Title:
+About Sahil Gaund
+
+Subtitle:
+AI/ML learner building intelligent systems with data, code, and futuristic interfaces.
+
+Profile Summary:
+Sahil Gaund is a B.Sc. IT student focused on AI/ML, Data Analytics, Python, Machine Learning, Data Visualization, and futuristic AI-powered web projects. He builds real-world projects using Python, machine learning models, dashboards, APIs, and modern frontend design.
+
+Sections:
+
+1. Profile Summary Card
+2. Mission Statement
+3. Career Focus Cards
+4. Learning Journey Timeline
+
+Career Focus Cards:
+
+- AI/ML Engineering
+- Data Analytics
+- Python Development
+- Space-Tech Projects
+- NLP / Security Projects
+- Dashboard Development
+
+Timeline Items:
+
+- B.Sc. IT Student
+- Learning Python, Data Science, and Machine Learning
+- Building GitHub Projects
+- Completing AI/ML and Data Analytics Certifications
+- Seeking Internship Opportunities
+
+--------------------------------------------------
+9.3 PROJECTS PAGE
+--------------------------------------------------
+
+Route:
+/projects
+
+Purpose:
+Show all important projects in a professional way.
+
+Features:
+
+- Project cards
+- Category filters
+- GitHub link buttons
+- Tech stack tags
+- Featured project highlight
+- Hover glow effects
+
+Categories:
+
+- All
+- AI/ML
+- Data Analytics
+- Space-Tech
+- NLP / Security
+- Finance
+- Healthcare
+
+Featured Projects:
+
+1. AstroVision ExoLab AI
+GitHub:
+https://github.com/sahil-gaund03/AstroVision
+Description:
+A full-stack astronomy platform combining NASA APIs, habitability scoring engines, conversational AI assistants, and interactive 3D visualizations.
+Tags:
+NASA APIs, AI Assistant, 3D Visualization, Space-Tech
+
+2. NASA Space Dashboard
+GitHub:
+https://github.com/sahil-gaund03/nasa-space-dashboard
+Description:
+An interactive data visualization dashboard using NASA APIs to display space exploration metrics and celestial data.
+Tags:
+NASA API, Dashboard, Space, Data Visualization
+
+3. Bank Customer Churn Prediction
+GitHub:
+https://github.com/sahil-gaund03/bank-customer-churn-prediction
+Description:
+A machine learning project focused on behavioral customer churn prediction in banking with predictive modeling and visualization.
+Tags:
+Python, Machine Learning, Banking, Churn Prediction
+
+4. Smart Loan Risk System
+GitHub:
+https://github.com/sahil-gaund03/smart-loan-risk-system
+Description:
+A machine learning system designed to evaluate financial data and predict loan default risk.
+Tags:
+ML, Finance, Risk Prediction, Python
+
+5. AI Spam Detection System
+GitHub:
+https://github.com/sahil-gaund03/AI-Spam-Detection-System
+Description:
+An NLP model built to classify messages or emails as spam or ham.
+Tags:
+NLP, Spam Detection, Classification, Python
+
+6. ScamShield
+GitHub:
+https://github.com/sahil-gaund03/scamshield
+Description:
+A security-focused AI application designed to detect and protect users from scams and fraudulent activity.
+Tags:
+AI Security, Scam Detection, NLP, Cybersecurity
+
+7. HHS Unaccompanied Alien Children Program
+GitHub:
+https://github.com/sahil-gaund03/HHS_Unaccompanied_Alien_Children_Program
+Description:
+A data analysis and reporting project evaluating care transition efficiency and placement outcomes.
+Tags:
+Data Analysis, Healthcare, Python, Reporting
+
+8. Website Data Analysis Project
+GitHub:
+https://github.com/sahil-gaund03/Website-Data-Analysis-Project
+Description:
+A data analytics project focused on web traffic, user engagement metrics, and behavioral patterns using SQL and Python.
+Tags:
+Analytics, SQL, Python, Visualization
+
+9. Netflix Data Analysis
+GitHub:
+https://github.com/sahil-gaund03/Netflix-data-analysis
+Description:
+An exploratory data analysis project on Netflix catalog trends, genres, ratings, and content distribution.
+Tags:
+EDA, Python, Pandas, Visualization
+
+10. Diwali Sales EDA
+GitHub:
+https://github.com/sahil-gaund03/Diwali-Sales-Exploratory-Data-Analysis
+Description:
+A consumer sales analysis project exploring purchasing behavior and festival sales trends.
+Tags:
+EDA, Sales Analytics, Python, Visualization
+
+--------------------------------------------------
+9.4 SKILLS PAGE
+--------------------------------------------------
+
+Route:
+/skills
+
+Purpose:
+Show technical skills clearly.
+
+Sections:
+
+1. Programming
+2. Data Science
+3. Machine Learning
+4. Tools & Platforms
+5. Special Focus Areas
+
+Programming:
+
+- Python
+- SQL
+- C++
+- HTML
+- CSS
+- JavaScript
+
+Data Science:
+
+- Pandas
+- NumPy
+- Matplotlib
+- Seaborn
+- Data Cleaning
+- Exploratory Data Analysis
+- Data Visualization
+
+Machine Learning:
+
+- Scikit-learn
+- Classification
+- Regression
+- Model Evaluation
+- Predictive Modeling
+- NLP
+- Spam Detection
+- Risk Prediction
+
+Tools & Platforms:
+
+- Git
+- GitHub
+- VS Code
+- Google Cloud
+- AWS
+- Databricks
+- IBM SkillsBuild
+- Streamlit
+
+Special Focus:
+
+- AI/ML
+- Data Analytics
+- Space-Tech
+- NLP Security
+- ML Dashboards
+- Real-world Projects
+
+--------------------------------------------------
+9.5 CERTIFICATIONS PAGE
+--------------------------------------------------
+
+Route:
+/certifications
+
+Purpose:
+Show verified learning and professional development.
+
+Features:
+
+- Filter tabs
+- Certificate cards
+- Issuer badges
+- Category labels
+- Verification placeholders
+
+Certificate Groups:
+
+IBM / Cognitive Class:
+
+- Python for Data Science
+- Data Analysis Using Python
+- Applied Data Science with Python - Level 2
+- Data Visualization Using Python
+- Machine Learning with Python - Level 1
+- Python 101 for Data Science
+- Machine Learning with Python
+- Data Analysis with Python
+- Data Visualization with Python
+
+Google Cloud / Simplilearn:
+
+- Introduction to Generative AI
+- Introduction to Large Language Models
+- Create Image Captioning Models
+- Innovating with Google Cloud AI
+
+AWS:
+
+- AWS Foundations: Machine Learning Basics
+- Fundamentals of Machine Learning and Artificial Intelligence
+
+Other:
+
+- Google Analytics Certification
+- AI for Beginners — HP Foundation
+- Introduction to Prompt Engineering with GitHub Copilot
+- Learning C++
+- Python Data Analysis
+- YUVA AI for All
+- Get Started with Databricks for Machine Learning
+- AI and Machine Learning Full Course
+
+Virtual Internships:
+
+- Deloitte Data Analytics Job Simulation
+- TATA GenAI Powered Data Analytics Job Simulation
+- Commonwealth Bank Introduction to Software Engineering Job Simulation
+
+--------------------------------------------------
+9.6 GITHUB PAGE
+--------------------------------------------------
+
+Route:
+/github
+
+Purpose:
+Create a GitHub command-center style page.
+
+Title:
+GitHub Command Center
+
+Subtitle:
+Repositories, experiments, dashboards, and machine learning systems built by Sahil Gaund.
+
+GitHub Link:
+https://github.com/sahil-gaund03
+
+Stats:
+
+- 20+ Projects
+- AI/ML Systems
+- Data Analytics Dashboards
+- Space-Tech Projects
+- NLP Security Tools
+
+Repository Categories:
+
+Machine Learning:
+
+- Bank Customer Churn Prediction
+- Smart Loan Risk System
+- Fraud Detection
+- ML Algorithm
+
+Data Analytics:
+
+- Website Data Analysis Project
+- Google Search Analysis
+- Diwali Sales EDA
+- Netflix Data Analysis
+- Exploratory Data Analysis
+
+Space-Tech:
+
+- AstroVision
+- NASA Space Dashboard
+- Cosmos
+
+NLP / Security:
+
+- AI Spam Detection System
+- ScamShield
+
+--------------------------------------------------
+9.7 RESUME PAGE
+--------------------------------------------------
+
+Route:
+/resume
+
+Purpose:
+Create a clean recruiter-friendly resume page inside the same futuristic theme.
+
+Sections:
+
+1. Professional Summary
+2. Technical Skills
+3. Featured Projects
+4. Certifications
+5. Virtual Internships
+6. Important Links
+7. Resume Download Button
+
+Professional Summary:
+AI/ML and Data Analytics learner skilled in Python, Machine Learning, Data Visualization, and project-based development. Experienced in building machine learning projects, analytics dashboards, and AI-powered portfolio systems.
+
+CTA:
+Download Resume
+
+If resume file is not uploaded:
+Use placeholder button:
+“Resume Coming Soon”
+
+--------------------------------------------------
+9.8 ACHIEVEMENTS PAGE
+--------------------------------------------------
+
+Route:
+/achievements
+
+Purpose:
+Show learning progress, certifications, internships, and GitHub milestones.
+
+Sections:
+
+1. Certification Milestones
+2. Virtual Internship Milestones
+3. GitHub Project Milestones
+4. Academic Learning Journey
+5. AI/ML Growth Timeline
+
+Design:
+Use vertical glowing timeline with nodes.
+
+--------------------------------------------------
+9.9 CONTACT PAGE
+--------------------------------------------------
+
+Route:
+/contact
+
+Purpose:
+Allow recruiters, mentors, and collaborators to contact Sahil.
+
+Hero Title:
+Let’s Build Intelligent Systems
+
+Subtitle:
+I’m open to internships, AI/ML projects, data analytics opportunities, and collaboration on real-world technology products.
+
+Contact Cards:
+
+- GitHub: https://github.com/sahil-gaund03
+- LinkedIn: www.linkedin.com/in/sahilgaund03
+- Email: placeholder
+- Resume: placeholder
+
+Contact Form Fields:
+
+- Name
+- Email
+- Subject
+- Message
+
+Button:
+Send Message
+
+Form Behavior:
+
+If backend is not available:
+- Use frontend validation
+- Show success toast
+- Do not actually send message unless service is configured
+
+Security:
+Do not expose API keys.
+
+==================================================
+10. NAVIGATION REQUIREMENTS
+==================================================
+
+Navbar Links:
+
+- Home
+- About
+- Projects
+- Skills
+- Certifications
+- GitHub
+- Resume
+- Contact
+
+Navbar Behavior:
+
+- Sticky or fixed top
+- Glassmorphism background
+- Active link highlight
+- Mobile hamburger menu
+- Smooth transitions
+- Close menu after clicking on mobile
+
+Footer Links:
+
+- GitHub
+- LinkedIn
+- Contact
+- Resume
+
+Footer Text:
+© Sahil Gaund. Built with AI, Data & Code.
+
+==================================================
+11. CONTENT REQUIREMENTS
+==================================================
+
+All portfolio content must be truthful and based on provided data.
+
+Do NOT invent:
+
+- Fake work experience
+- Fake company roles
+- Fake job titles
+- Fake client work
+- Fake metrics
+- Fake internship completion unless provided
+- Fake awards
+
+Allowed wording:
+
+- AI/ML learner
+- Data Analytics learner
+- Python Developer
+- B.Sc. IT student
+- Project builder
+- Open to internships
+- Building real-world projects
+
+Avoid overclaiming:
+
+Do not call Sahil “Senior AI Engineer”.
+Do not say “expert” unless proven.
+Do not say “professional experience” unless real.
+
+==================================================
+12. DESIGN REQUIREMENTS
+==================================================
+
+Global Design:
+
+- Dark background
+- Particle/cosmic motion
+- Glass cards
+- Neon accent glows
+- Gradient text
+- HUD badges
+- Mono technical labels
+- Smooth hover states
+- Premium spacing
+
+Text Style:
+
+Headings:
+Large, bold, tight letter spacing, gradient white-to-transparent.
+
+Body:
+Readable white/gray text.
+
+Labels:
+Small uppercase JetBrains Mono.
+
+Buttons:
+Rounded, glass, neon border, hover glow.
+
+Cards:
+Glassmorphism with subtle border and blur.
+
+==================================================
+13. RESPONSIVE REQUIREMENTS
+==================================================
+
+The website must work properly on:
+
+- Mobile
+- Tablet
+- Desktop
+- Large desktop
+
+Responsive Rules:
+
+1. No horizontal scroll.
+2. Hero text must resize properly.
+3. Project cards stack on mobile.
+4. Navbar becomes hamburger menu on mobile.
+5. Buttons must be easy to tap.
+6. Contact form must fit mobile screen.
+7. Particle background must not lag on mobile.
+
+==================================================
+14. PERFORMANCE REQUIREMENTS
+==================================================
+
+1. Website should load fast.
+2. Three.js background must be optimized.
+3. Reduce particle count on mobile.
+4. Avoid unnecessary scripts.
+5. Remove mic/camera features unless needed.
+6. Avoid heavy unused dependencies.
+7. Use reusable components.
+8. Use lazy loading where possible.
+
+==================================================
+15. SECURITY REQUIREMENTS
+==================================================
+
+1. No API keys in frontend code.
+2. No hardcoded secrets.
+3. No unsafe HTML injection.
+4. Validate contact form inputs.
+5. External links must use:
+   target="_blank"
+   rel="noopener noreferrer"
+6. Do not request camera/microphone permissions.
+7. Do not store sensitive user data.
+
+==================================================
+16. SEO REQUIREMENTS
+==================================================
+
+Global Site Title:
+Sahil Gaund | AI/ML Engineer Portfolio
+
+Global Description:
+Portfolio of Sahil Gaund, an AI/ML and Data Analytics learner building machine learning systems, analytics dashboards, Python projects, and futuristic AI-powered web experiences.
+
+Keywords:
+Sahil Gaund, AI ML Portfolio, Data Analyst Portfolio, Python Developer, Machine Learning Projects, Data Analytics, GitHub Portfolio, Space-Tech Projects
+
+Page Titles:
+
+Home:
+Sahil Gaund | AI/ML Engineer Portfolio
+
+About:
+About Sahil Gaund | AI/ML & Data Analytics
+
+Projects:
+Sahil Gaund Projects | AI/ML & Data Analytics Portfolio
+
+Skills:
+Sahil Gaund Skills | Python, ML & Data Analytics
+
+Certifications:
+Sahil Gaund Certifications | AI, ML, Data Science & Cloud
+
+GitHub:
+Sahil Gaund GitHub | Project Archive
+
+Resume:
+Sahil Gaund Resume | AI/ML Portfolio
+
+Contact:
+Contact Sahil Gaund | Internships & Collaboration
+
+==================================================
+17. SUCCESS METRICS
+==================================================
+
+The portfolio will be successful if:
+
+1. It looks visually premium and futuristic.
+2. It clearly communicates Sahil’s AI/ML and Data Analytics direction.
+3. Recruiters can understand Sahil’s profile within 30 seconds.
+4. Projects are easy to browse.
+5. GitHub and LinkedIn are easy to access.
+6. The site works smoothly on mobile.
+7. It can be deployed without errors.
+8. It does not contain fake claims.
+9. It improves Sahil’s online professional presence.
+
+==================================================
+18. MVP SCOPE
+==================================================
+
+MVP must include:
+
+1. Home page
+2. About page
+3. Projects page
+4. Skills page
+5. Certifications page
+6. GitHub page
+7. Contact page
+8. Responsive navbar
+9. Particle background
+10. Glassmorphism UI
+11. Real project data
+12. Real certification data
+13. GitHub and LinkedIn links
+
+Out of MVP:
+
+1. Backend contact form
+2. Admin dashboard
+3. Blog system
+4. CMS integration
+5. Real-time GitHub API
+6. Authentication
+7. Database
+8. AI chatbot
+
+==================================================
+19. FUTURE ENHANCEMENTS
+==================================================
+
+Possible future features:
+
+1. Blog page for AI/ML learning notes
+2. Real GitHub API integration
+3. Resume PDF download
+4. AI chatbot trained on Sahil’s portfolio
+5. Project case-study pages
+6. Certificate verification links
+7. Dark/light theme toggle
+8. Animated terminal intro
+9. Recruiter mode
+10. Project search
+11. GitHub contribution graph
+12. Contact form backend
+13. Analytics tracking
+14. Custom domain
+
+==================================================
+20. ACCEPTANCE CRITERIA
+==================================================
+
+The website is ready when:
+
+1. All required pages are built.
+2. Theme matches the uploaded landing page.
+3. All links work.
+4. Projects are displayed correctly.
+5. Certifications are displayed correctly.
+6. Website is responsive.
+7. No horizontal overflow exists.
+8. No fake data is added.
+9. No API keys are exposed.
+10. Contact form validates input.
+11. Website builds successfully.
+12. Website is deployable.
+13. Design feels premium and futuristic.
+14. Recruiters can quickly understand Sahil’s profile.
+
+==================================================
+21. FINAL PROMPT FOR ANTIGRAVITY
+==================================================
+
+Use this PRD and my existing landing page HTML to build the complete portfolio website.
+
+The website must be for Sahil Gaund.
+
+Use the same futuristic holographic particle universe theme from the landing page.
+
+Build all required pages:
+- Home
+- About
+- Projects
+- Skills
+- Certifications
+- GitHub
+- Resume
+- Achievements
+- Contact
+
+Use real data from my portfolio:
+- GitHub
+- LinkedIn
+- Projects
+- Certifications
+- Virtual internships
+- Skills
+
+Do not create a basic portfolio.
+Do not invent fake experience.
+Do not expose API keys.
+Do not request camera or microphone permissions.
+Remove unnecessary mic/camera features from the original landing page unless required.
+
+Make the final website:
+- Premium
+- Futuristic
+- Recruiter-friendly
+- Responsive
+- Fast
+- Cleanly coded
+- Deployable
+- Consistent with the landing page theme

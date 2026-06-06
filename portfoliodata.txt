@@ -1,0 +1,245 @@
+GitHub:-https://github.com/sahil-gaund03
+LinkedIn:-www.linkedin.com/in/sahilgaund03
+ALL certificates--
+1. AI And Machine Learning Full Course
+   - Issuer: IBM Skills Build & Simplilearn
+
+2. Applied Data Science with Python
+   - Issuer: Cognitive Class (Powered by IBM Skills Network)
+
+3. AWS Foundations: Machine Learning Basics
+   - Issuer: Simplilearn & AWS
+
+4. Create Image Captioning Models
+   - Issuer: Simplilearn (Powered by Google Cloud)
+
+5. Data Analysis with Python
+   - Issuer: Cognitive Class (Provided by IBM)
+
+6. Data Visualization with Python
+   - Issuer: Cognitive Class (Provided by IBM)
+
+7. Fundamentals of Machine Learning and Artificial Intelligence
+   - Issuer: AWS Training & Certification
+
+8. Get Started with Databricks for Machine Learning
+   - Issuer: Simplilearn & Databricks
+
+9. Google Analytics Certification
+   - Issuer: Google Analytics
+
+10. AI for Beginners
+    - Issuer: HP Foundation (HP LIFE)
+
+11. Innovating with Google Cloud AI
+    - Issuer: Simplilearn (Powered by Google Cloud)
+
+12. Introduction to Generative AI
+    - Issuer: Simplilearn (Powered by Google Cloud)
+
+13. Introduction to Large Language Models
+    - Issuer: IBM Skills Build
+
+14. Introduction to Large Language Models
+    - Issuer: Simplilearn (Powered by Google Cloud)
+
+15. Introduction to Prompt Engineering with GitHub Copilot
+    - Issuer: Simplilearn (Powered by Microsoft)
+
+16. Learning C++
+    - Issuer: LinkedIn Learning
+
+17. Machine Learning Using Python
+    - Issuer: Simplilearn
+
+18. Machine Learning with Python
+    - Issuer: Cognitive Class (Provided by IBM)
+
+19. Practicing Test Driven Development with Python
+    - Issuer: Cognitive Class (Provided by BDU)
+
+20. Python 101 for Data Science
+    - Issuer: Cognitive Class (Provided by IBM)
+
+21. Python Data Analysis
+    - Issuer: LinkedIn Learning
+
+22. YUVA AI for All
+    - Issuer: Simplilearn & INDIAI
+----------------------------------------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------------------------------------------
+IBM Certificates Summary for Sahil Gaund
+==========================================
+
+1. Certificate: Python for Data Science
+   Recipient: Sahil Gaund
+   Issuer: IBM
+   Date Issued: Feb 12, 2026
+   Verification Link: https://www.credly.com/badges/926906f8-f953-466f-86f2-3c639f51bb1b
+
+2. Certificate: Data Analysis Using Python
+   Recipient: Sahil Gaund
+   Issuer: IBM
+   Date Issued: Feb 13, 2026
+   Verification Link: https://www.credly.com/badges/891ecb55-9a90-45b3-a4ba-329fc818c001
+
+3. Certificate: Applied Data Science with Python - Level 2
+   Recipient: Sahil Gaund
+   Issuer: IBM
+   Date Issued: Feb 19, 2026
+   Verification Link: https://www.credly.com/badges/e9822d00-e4ba-4175-a153-6e9302fe11af
+
+4. Certificate: Data Visualization Using Python
+   Recipient: Sahil Gaund
+   Issuer: IBM
+   Date Issued: Feb 19, 2026
+   Verification Link: https://www.credly.com/badges/e3203746-14b4-4947-9f22-9d637d9a38a2
+
+5. Certificate: Machine Learning with Python - Level 1
+   Recipient: Sahil Gaund
+   Issuer: IBM
+   Date Issued: Feb 23, 2026
+   Verification Link: https://www.credly.com/badges/7df2f429-05f7-4a86-abbf-540523441173
+------------------------------------------------------------------------------------------------------------------------------
+Virtual Internship
+
+1. Data Analytics Job Simulation
+
+Company/Issuer: Deloitte
+
+Recipient: Sahil Gaund
+
+Program: Data Analytics Job Simulation Certificate of Completion
+
+Date: April 1st, 2026
+
+Period: Over the period of April 2026
+
+Practical Tasks Completed: Data analysis, Forensic technology
+
+Signatories: T. Imany and Tina McCreery (Chief Human Resources Officer, Deloitte)
+
+Verification: Enrolment Verification Code gmLmiDHsAz7taLzw4 | User Verification Code 698a05f39cb41fd56d2de32b | Issued by Forage
+
+2. Introduction to Software Engineering Job Simulation
+
+Company/Issuer: Commonwealth Bank and Forage
+
+Recipient: Sahil Gaund
+
+Program: Introduction to Software Engineering Job Simulation Certificate of Completion
+
+Date: February 14th, 2026
+
+Period: Over the period of February 2026
+
+Practical Tasks Completed: Create a Website, Financial Cybersecurity, Stylize your Website, Write a Web Hosting Proposal
+
+Signatories: Tom Brunskill (Co-Founder of Forage)
+
+Verification: Enrolment Verification Code Mdjovq9MWwk5XMZES | User Verification Code 698a05f39cb41fd56d2de32b | Issued by Forage
+
+3. GenAI Powered Data Analytics Job Simulation
+
+Company/Issuer: TATA and Forage
+
+Recipient: Sahil Gaund
+
+Program: GenAI Powered Data Analytics Job Simulation Certificate of Completion
+
+Date: March 31st, 2026
+
+Period: Over the period of March 2026
+
+Practical Tasks Completed: Exploratory data analysis and risk profiling, Predicting delinquency with AI, Business report and data storytelling for collections strategy, Implementing an AI-driven collections strategy
+
+Signatories: Tom Brunskill (Co-Founder of Forage)
+
+Verification: Enrolment Verification Code ffqCX2xXj9Y27cdbv | User Verification Code 698a05f39cb41fd56d2de32b | Issued by Forage
+
+--------------------------------------------------------------------------------------------------------------------------------------------
+Projects 
+GitHub Portfolio Summary (Updated)
+Author: Sahil Gaund
+================================================================================
+
+1. Achievement
+- Link: https://github.com/sahil-gaund03/achivement-
+- Summary: A portfolio repository showcasing academic milestones, certifications, and hackathon participations.
+
+2. AI Data SaaS
+- Link: https://github.com/sahil-gaund03/ai-data-saas
+- Summary: An artificial intelligence-driven Software as a Service (SaaS) application focusing on processing and delivering data analytics.
+
+3. Smart Loan Risk System
+- Link: https://github.com/sahil-gaund03/smart-loan-risk-system
+- Summary: A machine learning system designed to evaluate financial data and predict the risk of loan defaults.
+
+4. HHS Children (Care Transition Analytics)
+- Link: https://github.com/sahil-gaund03/HHS-childern
+- Summary: Technical analysis of the Care Transition Efficiency & Placement Outcome Analytics, focusing on the CBP to HHS placement pipeline.
+
+5. Bank Customer Churn Prediction
+- Link: https://github.com/sahil-gaund03/bank-customer-churn-prediction
+- Summary: A machine learning project focused on Behavioral Customer Churn Prediction in Banking, featuring data visualization and predictive modeling.
+
+6. ML Algorithm
+- Link: https://github.com/sahil-gaund03/Ml_algorithm
+- Summary: A collection of fundamental Machine Learning algorithms implemented from scratch, demonstrating core concepts in data science.
+
+7. AI Spam Detection System
+- Link: https://github.com/sahil-gaund03/AI-Spam-Detection-System
+- Summary: A Natural Language Processing (NLP) model built to accurately classify messages or emails as spam or ham.
+
+8. Churn Prediction
+- Link: https://github.com/sahil-gaund03/churn-prediction
+- Summary: A generalized data science project focused on identifying factors that lead to customer attrition and building predictive models.
+
+9. Fraud Detection
+- Link: https://github.com/sahil-gaund03/fraud-detection
+- Summary: An anomaly detection project utilizing machine learning techniques to identify fraudulent transactions in financial datasets.
+
+10. Website Data Analysis Project
+- Link: https://github.com/sahil-gaund03/Website-Data-Analysis-Project
+- Summary: A data analytics project focusing on web traffic, user engagement metrics, and behavioral patterns using SQL and Python.
+
+11. Google Search Analysis
+- Link: https://github.com/sahil-gaund03/Google-Search-Analysis
+- Summary: An exploratory analysis project examining Google search trends, query volumes, and keyword popularity over time.
+
+12. Diwali Sales Exploratory Data Analysis
+- Link: https://github.com/sahil-gaund03/Diwali-Sales-Exploratory-Data-Analysis
+- Summary: A comprehensive EDA project analyzing consumer purchasing behavior and sales trends during the Diwali festival season.
+
+13. Exploratory Data Analysis
+- Link: https://github.com/sahil-gaund03/Exploratory-Data-Analysis
+- Summary: A foundational repository containing various Python scripts and notebooks dedicated to data cleaning, manipulation, and visualization.
+
+14. Netflix Data Analysis
+- Link: https://github.com/sahil-gaund03/Netflix-data-analysis
+- Summary: An exploratory data analysis on the Netflix catalog, uncovering trends in movie and TV show releases, genres, and ratings.
+
+15. Python Analysis
+- Link: https://github.com/sahil-gaund03/Pyhton-Analysis
+- Summary: A collection of Python-based data analysis scripts utilizing libraries like Pandas, NumPy, and Matplotlib to extract insights from raw data.
+
+16. Cosmos
+- Link: https://github.com/sahil-gaund03/cosmos
+- Summary: A project exploring astronomical data, spatial concepts, or cosmic phenomena, likely integrating data science techniques.
+
+17. HHS Unaccompanied Alien Children Program
+- Link: https://github.com/sahil-gaund03/HHS_Unaccompanied_Alien_Children_Program
+- Summary: A data analysis and reporting project evaluating care transition efficiency and placement outcomes within the HHS Unaccompanied Children Program.
+
+18. ScamShield
+- Link: https://github.com/sahil-gaund03/scamshield
+- Summary: A security-focused application or machine learning model designed to detect, filter, and protect users from fraudulent activities and scams.
+
+19. NASA Space Dashboard
+- Link: https://github.com/sahil-gaund03/nasa-space-dashboard
+- Summary: An interactive data visualization dashboard leveraging NASA APIs to display space exploration metrics and celestial data.
+
+20. AstroVision ExoLab AI
+- Link: https://github.com/sahil-gaund03/AstroVision
+- Summary: A full-stack astronomy platform combining NASA APIs, habitability scoring engines, conversational AI assistants, and interactive 3D visualizations to explore space datasets.
+

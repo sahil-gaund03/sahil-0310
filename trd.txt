@@ -1,0 +1,1084 @@
+TECHNICAL REQUIREMENTS DOCUMENT (TRD)
+Project: Sahil Gaund Futuristic AI/ML Portfolio Website
+Version: 1.0
+Owner: Sahil Gaund
+Portfolio Type: Personal AI/ML Engineer + Data Analyst Portfolio
+Design Reference: Existing landing page HTML theme with holographic particle universe, dark cinematic UI, glassmorphism HUD panels, Three.js particles, scanlines, and sci-fi visual system.
+Primary Links:
+GitHub: https://github.com/sahil-gaund03
+LinkedIn: www.linkedin.com/in/sahilgaund03
+
+==================================================
+1. PROJECT OVERVIEW
+==================================================
+
+The project is a futuristic personal portfolio website for Sahil Gaund, designed to showcase his AI/ML, Data Analytics, Python, Space-Tech, and project-building profile.
+
+The landing page already exists as an HTML file using a dark holographic particle universe style with Three.js, animated particle modes, bloom effects, scanlines, vignette overlays, HUD controls, and glassmorphism UI. The rest of the portfolio pages must follow the same visual language and feel like a complete futuristic AI operating system. The uploaded theme uses a dark cosmic background, Inter and JetBrains Mono fonts, Three.js particle background, MediaPipe/interaction logic, and premium HUD-style UI components. :contentReference[oaicite:0]{index=0}
+
+The portfolio content should be based on Sahil Gaund’s uploaded portfolio data, including GitHub, LinkedIn, certificates, virtual internships, and projects such as AstroVision, NASA Space Dashboard, Bank Customer Churn Prediction, Smart Loan Risk System, AI Spam Detection System, ScamShield, and HHS UAC Program. :contentReference[oaicite:1]{index=1}
+
+==================================================
+2. PROJECT OBJECTIVES
+==================================================
+
+Primary Objectives:
+
+1. Build a premium personal portfolio website.
+2. Showcase Sahil Gaund as an AI/ML Engineer, Data Analyst, and Python Developer.
+3. Use the existing landing page visual theme across all pages.
+4. Present projects, skills, certifications, achievements, GitHub work, and contact details professionally.
+5. Make the website recruiter-friendly and visually memorable.
+6. Keep all claims truthful and based on uploaded portfolio data.
+7. Ensure the website is responsive, fast, secure, and cleanly structured.
+
+Secondary Objectives:
+
+1. Improve personal branding.
+2. Create a strong internship-ready online presence.
+3. Highlight AI/ML, Data Analytics, Space-Tech, and NLP/Security projects.
+4. Provide clean navigation across pages.
+5. Make the website deployable on Vercel, Netlify, or similar platforms.
+
+==================================================
+3. TARGET USERS
+==================================================
+
+Primary Users:
+
+1. Recruiters
+2. Internship hiring managers
+3. AI/ML mentors
+4. Data analytics teams
+5. GitHub visitors
+6. LinkedIn profile visitors
+7. College/project evaluators
+
+User Goals:
+
+1. Quickly understand who Sahil Gaund is.
+2. View his best projects.
+3. Verify his skills and certifications.
+4. Access GitHub and LinkedIn.
+5. Contact him for internships or collaborations.
+6. Download or view resume.
+
+==================================================
+4. TECH STACK
+==================================================
+
+Frontend Framework:
+React.js with TypeScript
+
+Styling:
+Tailwind CSS
+
+Animation:
+Framer Motion
+
+3D / Visual Effects:
+Three.js
+
+Icons:
+Lucide React
+
+Routing:
+React Router DOM
+
+Build Tool:
+Vite
+
+Deployment:
+Vercel / Netlify
+
+Optional:
+EmailJS or Formspree for contact form integration
+
+Do NOT add backend unless required.
+
+==================================================
+5. RECOMMENDED PROJECT STRUCTURE
+==================================================
+
+portfolio/
+│
+├── public/
+│   ├── resume.pdf
+│   ├── favicon.png
+│   └── preview-image.png
+│
+├── src/
+│   ├── assets/
+│   │   ├── images/
+│   │   └── icons/
+│   │
+│   ├── components/
+│   │   ├── layout/
+│   │   │   ├── Navbar.tsx
+│   │   │   ├── Footer.tsx
+│   │   │   └── PageShell.tsx
+│   │   │
+│   │   ├── ui/
+│   │   │   ├── GlassCard.tsx
+│   │   │   ├── GlowButton.tsx
+│   │   │   ├── SectionHeader.tsx
+│   │   │   ├── StatusBadge.tsx
+│   │   │   └── HudPanel.tsx
+│   │   │
+│   │   ├── three/
+│   │   │   └── ParticleBackground.tsx
+│   │   │
+│   │   ├── cards/
+│   │   │   ├── ProjectCard.tsx
+│   │   │   ├── SkillCard.tsx
+│   │   │   ├── CertificateCard.tsx
+│   │   │   └── AchievementCard.tsx
+│   │   │
+│   │   └── forms/
+│   │       └── ContactForm.tsx
+│   │
+│   ├── data/
+│   │   ├── projects.ts
+│   │   ├── skills.ts
+│   │   ├── certifications.ts
+│   │   ├── internships.ts
+│   │   ├── achievements.ts
+│   │   └── links.ts
+│   │
+│   ├── pages/
+│   │   ├── Home.tsx
+│   │   ├── About.tsx
+│   │   ├── Projects.tsx
+│   │   ├── Skills.tsx
+│   │   ├── Certifications.tsx
+│   │   ├── GitHub.tsx
+│   │   ├── Resume.tsx
+│   │   ├── Achievements.tsx
+│   │   └── Contact.tsx
+│   │
+│   ├── styles/
+│   │   └── globals.css
+│   │
+│   ├── App.tsx
+│   ├── main.tsx
+│   └── vite-env.d.ts
+│
+├── package.json
+├── tsconfig.json
+├── tailwind.config.ts
+├── vite.config.ts
+└── README.md
+
+==================================================
+6. PAGE REQUIREMENTS
+==================================================
+
+--------------------------------------------------
+6.1 HOME / LANDING PAGE
+--------------------------------------------------
+
+Route:
+/
+
+Purpose:
+Create a strong first impression using the existing uploaded landing page theme.
+
+Required Elements:
+
+1. Animated Three.js particle background
+2. Dark cosmic background
+3. Scanline overlay
+4. Vignette overlay
+5. Glassmorphism header
+6. Hero headline
+7. Hero subtitle
+8. CTA buttons
+9. HUD stats
+10. Scroll indicator
+
+Hero Headline:
+Building Intelligent Systems with Data, AI & Space-Tech
+
+Hero Subtitle:
+I’m Sahil Gaund, an AI/ML and Data Analytics learner building real-world machine learning systems, analytics dashboards, and futuristic AI-powered web experiences.
+
+Primary CTA:
+View Projects
+
+Secondary CTA:
+Connect on LinkedIn
+
+HUD Stats:
+- 20+ Certifications
+- 20+ GitHub Projects
+- AI/ML + Data Analytics
+- Python | ML | Visualization
+
+Design:
+Must match the uploaded landing page theme.
+
+--------------------------------------------------
+6.2 ABOUT PAGE
+--------------------------------------------------
+
+Route:
+/about
+
+Purpose:
+Explain Sahil’s background, learning journey, and professional focus.
+
+Required Sections:
+
+1. Page hero
+2. Profile summary
+3. Mission statement
+4. Career focus cards
+5. Learning journey timeline
+
+Content:
+
+Title:
+About Sahil Gaund
+
+Subtitle:
+AI/ML learner building intelligent systems with data, code, and futuristic interfaces.
+
+Profile Summary:
+Sahil Gaund is a B.Sc. IT student focused on AI/ML, Data Analytics, Python, Machine Learning, Data Visualization, and futuristic AI-powered web projects. He builds real-world projects using Python, machine learning models, dashboards, APIs, and modern frontend design.
+
+Career Focus Cards:
+- AI/ML Engineering
+- Data Analytics
+- Python Development
+- Space-Tech Projects
+- NLP / Security Projects
+- Dashboard Development
+
+Timeline:
+- B.Sc. IT Student
+- Learning Python, Data Science, and Machine Learning
+- Building GitHub Projects
+- Completing AI/ML and Data Analytics Certifications
+- Seeking Internship Opportunities
+
+--------------------------------------------------
+6.3 PROJECTS PAGE
+--------------------------------------------------
+
+Route:
+/projects
+
+Purpose:
+Showcase Sahil’s project work in a professional, recruiter-friendly way.
+
+Required Features:
+
+1. Project filtering by category
+2. Featured project cards
+3. GitHub link buttons
+4. Tech tags
+5. Hover animations
+6. Responsive card grid
+
+Categories:
+- All
+- AI/ML
+- Data Analytics
+- Space-Tech
+- NLP/Security
+- Finance
+- Healthcare
+
+Projects:
+
+1. AstroVision ExoLab AI
+Link:
+https://github.com/sahil-gaund03/AstroVision
+Description:
+A full-stack astronomy platform combining NASA APIs, habitability scoring engines, conversational AI assistants, and interactive 3D visualizations.
+Tags:
+NASA APIs, AI Assistant, 3D Visualization, Space-Tech
+
+2. NASA Space Dashboard
+Link:
+https://github.com/sahil-gaund03/nasa-space-dashboard
+Description:
+An interactive data visualization dashboard using NASA APIs to display space exploration metrics and celestial data.
+Tags:
+NASA API, Dashboard, Space, Data Visualization
+
+3. Bank Customer Churn Prediction
+Link:
+https://github.com/sahil-gaund03/bank-customer-churn-prediction
+Description:
+A machine learning project focused on behavioral customer churn prediction in banking with predictive modeling and visualization.
+Tags:
+Python, Machine Learning, Banking, Churn Prediction
+
+4. Smart Loan Risk System
+Link:
+https://github.com/sahil-gaund03/smart-loan-risk-system
+Description:
+A machine learning system designed to evaluate financial data and predict loan default risk.
+Tags:
+ML, Finance, Risk Prediction, Python
+
+5. AI Spam Detection System
+Link:
+https://github.com/sahil-gaund03/AI-Spam-Detection-System
+Description:
+An NLP model built to classify messages or emails as spam or ham.
+Tags:
+NLP, Spam Detection, Classification, Python
+
+6. ScamShield
+Link:
+https://github.com/sahil-gaund03/scamshield
+Description:
+A security-focused AI application designed to detect and protect users from scams and fraudulent activity.
+Tags:
+AI Security, Scam Detection, NLP, Cybersecurity
+
+7. HHS Unaccompanied Alien Children Program
+Link:
+https://github.com/sahil-gaund03/HHS_Unaccompanied_Alien_Children_Program
+Description:
+A data analysis and reporting project evaluating care transition efficiency and placement outcomes.
+Tags:
+Data Analysis, Healthcare, Python, Reporting
+
+8. Website Data Analysis Project
+Link:
+https://github.com/sahil-gaund03/Website-Data-Analysis-Project
+Description:
+A data analytics project focused on web traffic, user engagement metrics, and behavioral patterns using SQL and Python.
+Tags:
+Analytics, SQL, Python, Visualization
+
+9. Netflix Data Analysis
+Link:
+https://github.com/sahil-gaund03/Netflix-data-analysis
+Description:
+An exploratory data analysis project on Netflix catalog trends, genres, ratings, and content distribution.
+Tags:
+EDA, Python, Pandas, Visualization
+
+10. Diwali Sales EDA
+Link:
+https://github.com/sahil-gaund03/Diwali-Sales-Exploratory-Data-Analysis
+Description:
+A consumer sales analysis project exploring purchasing behavior and festival sales trends.
+Tags:
+EDA, Sales Analytics, Python, Visualization
+
+--------------------------------------------------
+6.4 SKILLS PAGE
+--------------------------------------------------
+
+Route:
+/skills
+
+Purpose:
+Display Sahil’s technical stack.
+
+Required Sections:
+
+1. Programming
+2. Data Science
+3. Machine Learning
+4. Tools & Platforms
+5. Special Focus Areas
+
+Programming:
+- Python
+- SQL
+- C++
+- HTML
+- CSS
+- JavaScript
+
+Data Science:
+- Pandas
+- NumPy
+- Matplotlib
+- Seaborn
+- Data Cleaning
+- Exploratory Data Analysis
+- Data Visualization
+
+Machine Learning:
+- Scikit-learn
+- Classification
+- Regression
+- Model Evaluation
+- Predictive Modeling
+- NLP
+- Spam Detection
+- Risk Prediction
+
+Tools & Platforms:
+- Git
+- GitHub
+- VS Code
+- Google Cloud
+- AWS
+- Databricks
+- IBM SkillsBuild
+- Streamlit
+
+Special Focus:
+- AI/ML
+- Data Analytics
+- Space-Tech
+- NLP Security
+- ML Dashboards
+- Real-world Projects
+
+Design:
+Use animated skill chips, glowing category cards, and glassmorphism containers.
+
+--------------------------------------------------
+6.5 CERTIFICATIONS PAGE
+--------------------------------------------------
+
+Route:
+/certifications
+
+Purpose:
+Showcase certificates and verified learning.
+
+Required Features:
+
+1. Certificate filter tabs
+2. Certificate cards
+3. Issuer labels
+4. Category badges
+5. Verification placeholders where available
+
+Groups:
+
+IBM / Cognitive Class:
+- Python for Data Science
+- Data Analysis Using Python
+- Applied Data Science with Python - Level 2
+- Data Visualization Using Python
+- Machine Learning with Python - Level 1
+- Python 101 for Data Science
+- Machine Learning with Python
+- Data Analysis with Python
+- Data Visualization with Python
+
+Google Cloud / Simplilearn:
+- Introduction to Generative AI
+- Introduction to Large Language Models
+- Create Image Captioning Models
+- Innovating with Google Cloud AI
+
+AWS:
+- AWS Foundations: Machine Learning Basics
+- Fundamentals of Machine Learning and Artificial Intelligence
+
+Other:
+- Google Analytics Certification
+- AI for Beginners — HP Foundation
+- Introduction to Prompt Engineering with GitHub Copilot
+- Learning C++
+- Python Data Analysis
+- YUVA AI for All
+- Get Started with Databricks for Machine Learning
+- AI and Machine Learning Full Course
+
+Virtual Internships:
+- Deloitte Data Analytics Job Simulation
+- TATA GenAI Powered Data Analytics Job Simulation
+- Commonwealth Bank Introduction to Software Engineering Job Simulation
+
+--------------------------------------------------
+6.6 GITHUB PAGE
+--------------------------------------------------
+
+Route:
+/github
+
+Purpose:
+Create a GitHub showcase page.
+
+Content:
+
+Title:
+GitHub Command Center
+
+Subtitle:
+Repositories, experiments, dashboards, and machine learning systems built by Sahil Gaund.
+
+GitHub Link:
+https://github.com/sahil-gaund03
+
+Stats:
+- 20+ Projects
+- AI/ML Systems
+- Data Analytics Dashboards
+- Space-Tech Projects
+- NLP Security Tools
+
+Repository Categories:
+
+Machine Learning:
+- Bank Customer Churn Prediction
+- Smart Loan Risk System
+- Fraud Detection
+- ML Algorithm
+
+Data Analytics:
+- Website Data Analysis Project
+- Google Search Analysis
+- Diwali Sales EDA
+- Netflix Data Analysis
+- Exploratory Data Analysis
+
+Space-Tech:
+- AstroVision
+- NASA Space Dashboard
+- Cosmos
+
+NLP / Security:
+- AI Spam Detection System
+- ScamShield
+
+--------------------------------------------------
+6.7 RESUME PAGE
+--------------------------------------------------
+
+Route:
+/resume
+
+Purpose:
+Create a recruiter-friendly resume-style page.
+
+Required Sections:
+
+1. Professional Summary
+2. Technical Skills
+3. Featured Projects
+4. Certifications
+5. Virtual Internships
+6. Links
+7. Resume download button
+
+Professional Summary:
+AI/ML and Data Analytics learner skilled in Python, Machine Learning, Data Visualization, and project-based development. Experienced in building machine learning projects, analytics dashboards, and AI-powered portfolio systems.
+
+CTA:
+Download Resume
+
+If resume file is not available:
+Use placeholder button with disabled state or link to /resume.pdf.
+
+--------------------------------------------------
+6.8 ACHIEVEMENTS PAGE
+--------------------------------------------------
+
+Route:
+/achievements
+
+Purpose:
+Show certifications, virtual internships, projects, and learning milestones.
+
+Required Sections:
+
+1. Certification milestones
+2. Virtual internship milestones
+3. GitHub project milestones
+4. Academic learning journey
+5. AI/ML growth timeline
+
+Design:
+Use vertical timeline with glowing nodes.
+
+--------------------------------------------------
+6.9 CONTACT PAGE
+--------------------------------------------------
+
+Route:
+/contact
+
+Purpose:
+Allow recruiters and collaborators to contact Sahil.
+
+Required Sections:
+
+1. Contact hero
+2. Contact cards
+3. Contact form
+4. Social links
+
+Hero Title:
+Let’s Build Intelligent Systems
+
+Subtitle:
+I’m open to internships, AI/ML projects, data analytics opportunities, and collaboration on real-world technology products.
+
+Contact Cards:
+- GitHub: https://github.com/sahil-gaund03
+- LinkedIn: www.linkedin.com/in/sahilgaund03
+- Email: placeholder
+- Resume: placeholder
+
+Contact Form Fields:
+- Name
+- Email
+- Subject
+- Message
+
+Submit Button:
+Send Message
+
+Behavior:
+If no backend exists, use frontend-only form and show success toast:
+“Message prepared successfully.”
+
+Do not expose API keys.
+
+==================================================
+7. COMPONENT REQUIREMENTS
+==================================================
+
+Reusable Components:
+
+1. Navbar
+- Fixed or sticky top
+- Glassmorphism background
+- Active route highlight
+- Mobile menu
+- Links to all pages
+
+2. Footer
+- Minimal futuristic footer
+- GitHub and LinkedIn links
+- Copyright text
+
+3. PageShell
+- Shared particle background
+- Shared scanline and vignette overlay
+- Page transition wrapper
+
+4. ParticleBackground
+- Based on existing landing page theme
+- Three.js particle animation
+- Optimized for performance
+- Mobile particle count reduction
+
+5. GlassCard
+- Reusable card component
+- Backdrop blur
+- Border glow
+- Hover animation
+
+6. ProjectCard
+- Project title
+- Description
+- Tags
+- Category
+- GitHub button
+
+7. CertificateCard
+- Certificate name
+- Issuer
+- Category
+- Verification placeholder
+
+8. SkillGrid
+- Category cards
+- Skill chips
+
+9. ContactForm
+- Frontend validation
+- Success toast
+- No API key exposure
+
+==================================================
+8. DESIGN SYSTEM
+==================================================
+
+Color Palette:
+
+Background:
+#030305
+#050507
+#09090B
+
+Glass Panel:
+rgba(10, 10, 12, 0.75)
+rgba(255, 255, 255, 0.05)
+
+Border:
+rgba(255, 255, 255, 0.08)
+rgba(255, 255, 255, 0.14)
+
+Primary Text:
+#FFFFFF
+
+Secondary Text:
+rgba(255, 255, 255, 0.65)
+
+Muted Text:
+rgba(255, 255, 255, 0.35)
+
+Accent Colors:
+Indigo: #818CF8
+Teal: #2DD4BF
+Emerald: #10B981
+Orange: #FB923C
+Rose: #E11D48
+
+Typography:
+
+Main Font:
+Inter
+
+Technical Font:
+JetBrains Mono
+
+Heading Style:
+Large, tight tracking, gradient text, white to transparent fade
+
+Body Style:
+Readable, soft white opacity, medium weight
+
+Label Style:
+Uppercase, mono font, tracking wide, small size
+
+==================================================
+9. ANIMATION REQUIREMENTS
+==================================================
+
+Use Framer Motion for:
+
+1. Page transitions
+2. Section reveal animations
+3. Card hover effects
+4. Button hover effects
+5. Timeline reveal
+6. Skill chip stagger animation
+7. Project card entrance animation
+
+Use Three.js for:
+
+1. Particle universe background
+2. Smooth camera motion
+3. Mouse interaction
+4. Glow/bloom style if possible
+
+Animation Rules:
+
+1. Animations must be smooth.
+2. Do not overuse motion.
+3. Keep performance optimized.
+4. Disable or reduce heavy animations on mobile if needed.
+5. Respect prefers-reduced-motion where possible.
+
+==================================================
+10. RESPONSIVE REQUIREMENTS
+==================================================
+
+Breakpoints:
+
+Mobile:
+320px - 767px
+
+Tablet:
+768px - 1023px
+
+Desktop:
+1024px+
+
+Large Desktop:
+1440px+
+
+Rules:
+
+1. No horizontal scrolling.
+2. Navbar must become mobile menu on small screens.
+3. Project cards should stack on mobile.
+4. Hero text must scale properly.
+5. Particle background must not break mobile performance.
+6. Buttons must be tappable.
+7. Contact form must fit mobile width.
+
+==================================================
+11. PERFORMANCE REQUIREMENTS
+==================================================
+
+1. Use lazy loading where possible.
+2. Reduce particle count on mobile.
+3. Avoid large unnecessary dependencies.
+4. Optimize Three.js render loop.
+5. Avoid memory leaks in animation cleanup.
+6. Use reusable data arrays.
+7. Keep Lighthouse performance as high as possible.
+8. Avoid loading unused scripts.
+9. Avoid camera/mic permissions unless explicitly needed.
+10. Remove MediaPipe camera functionality unless the user specifically wants it.
+
+Important:
+For portfolio website, camera/mic controls from the original landing page should be removed or disabled because they are not necessary for recruiters.
+
+==================================================
+12. SECURITY REQUIREMENTS
+==================================================
+
+1. Do not expose API keys.
+2. Do not hardcode secrets.
+3. Do not add hidden tracking scripts.
+4. Contact form must not leak user data.
+5. External links must use:
+   target="_blank"
+   rel="noopener noreferrer"
+6. Validate contact form fields.
+7. Sanitize user input if backend is added later.
+8. Do not add unsafe HTML injection.
+9. Do not store sensitive data in frontend code.
+
+==================================================
+13. SEO REQUIREMENTS
+==================================================
+
+Global Metadata:
+
+Title:
+Sahil Gaund | AI/ML Engineer Portfolio
+
+Description:
+Portfolio of Sahil Gaund, an AI/ML and Data Analytics learner building machine learning systems, analytics dashboards, Python projects, and futuristic AI-powered web experiences.
+
+Keywords:
+Sahil Gaund, AI ML Portfolio, Data Analyst Portfolio, Python Developer, Machine Learning Projects, Data Analytics, GitHub Portfolio
+
+Open Graph:
+- title
+- description
+- preview image
+- portfolio URL placeholder
+
+Each page should have proper title and description.
+
+Examples:
+
+/projects:
+Sahil Gaund Projects | AI/ML & Data Analytics Portfolio
+
+/certifications:
+Sahil Gaund Certifications | AI, ML, Data Science & Cloud
+
+/contact:
+Contact Sahil Gaund | AI/ML Internship & Collaboration
+
+==================================================
+14. DATA MANAGEMENT REQUIREMENTS
+==================================================
+
+All repeating content must be stored in data files.
+
+projects.ts:
+Contains project list with:
+- id
+- title
+- description
+- category
+- tags
+- githubUrl
+- featured
+
+skills.ts:
+Contains skill categories with:
+- category
+- skills
+
+certifications.ts:
+Contains certificates with:
+- title
+- issuer
+- category
+- date optional
+- verificationUrl optional
+
+links.ts:
+Contains:
+- GitHub
+- LinkedIn
+- Email placeholder
+- Resume placeholder
+
+Do NOT hardcode all data directly inside JSX pages.
+
+==================================================
+15. ACCEPTANCE CRITERIA
+==================================================
+
+The project is complete when:
+
+1. All required pages are created.
+2. Design matches the uploaded landing page theme.
+3. Website is fully responsive.
+4. Navbar works across all pages.
+5. Project cards contain real portfolio data.
+6. Certifications page contains uploaded certificate data.
+7. GitHub and LinkedIn links work.
+8. Contact page exists with frontend validation.
+9. Three.js particle background works without breaking performance.
+10. No API keys or secrets are exposed.
+11. No fake experience is added.
+12. Website can be deployed on Vercel or Netlify.
+13. Code is clean, modular, and maintainable.
+14. Reusable components are created.
+15. Mobile layout is polished.
+
+==================================================
+16. DEVELOPMENT PHASES
+==================================================
+
+Phase 1: Setup
+- Create React + TypeScript + Vite project
+- Install Tailwind CSS
+- Install Framer Motion
+- Install Three.js
+- Install Lucide React
+- Setup routing
+
+Phase 2: Design System
+- Configure global CSS
+- Add fonts
+- Create color tokens
+- Create reusable UI components
+- Add glass card styles
+- Add scanline and vignette overlays
+
+Phase 3: Landing Page Integration
+- Convert existing landing page HTML into React components
+- Keep particle background
+- Replace generic text with Sahil portfolio content
+- Remove unnecessary mic/camera features unless required
+
+Phase 4: Pages
+- Build About page
+- Build Projects page
+- Build Skills page
+- Build Certifications page
+- Build GitHub page
+- Build Resume page
+- Build Achievements page
+- Build Contact page
+
+Phase 5: Data Integration
+- Add projects.ts
+- Add skills.ts
+- Add certifications.ts
+- Add internships.ts
+- Add links.ts
+
+Phase 6: Polish
+- Add animations
+- Add hover effects
+- Add responsive improvements
+- Add SEO metadata
+- Add footer
+- Add active navigation states
+
+Phase 7: Testing
+- Test all routes
+- Test mobile responsiveness
+- Test external links
+- Test contact form validation
+- Test performance
+- Test no console errors
+- Test deployment build
+
+Phase 8: Deployment
+- Deploy on Vercel or Netlify
+- Add custom domain later if available
+- Test production URL
+- Update GitHub README
+
+==================================================
+17. TESTING CHECKLIST
+==================================================
+
+Functional Testing:
+[ ] Navbar links work
+[ ] Mobile menu opens/closes
+[ ] Project filters work
+[ ] GitHub buttons open correct links
+[ ] LinkedIn button works
+[ ] Contact form validates required fields
+[ ] Resume button works or shows placeholder
+[ ] Page routing works
+[ ] Footer links work
+
+UI Testing:
+[ ] Design matches landing page theme
+[ ] Glass panels render correctly
+[ ] Text is readable
+[ ] Hover states work
+[ ] Animations are smooth
+[ ] No layout shift
+[ ] No overlapping cards
+[ ] No horizontal scroll
+
+Responsive Testing:
+[ ] Works on mobile
+[ ] Works on tablet
+[ ] Works on desktop
+[ ] Hero text scales correctly
+[ ] Project cards stack correctly
+[ ] Contact form fits screen
+
+Performance Testing:
+[ ] Page loads fast
+[ ] Particle animation does not lag
+[ ] No unnecessary camera/mic request
+[ ] No heavy unused scripts
+[ ] Build completes successfully
+
+Security Testing:
+[ ] No API keys in code
+[ ] No exposed secrets
+[ ] External links use rel="noopener noreferrer"
+[ ] Form input validation exists
+[ ] No unsafe HTML injection
+
+Deployment Testing:
+[ ] npm run build works
+[ ] Deployed site opens
+[ ] All routes work in production
+[ ] Refreshing routes does not show 404
+[ ] Metadata appears correctly
+
+==================================================
+18. FINAL BUILD PROMPT FOR ANTIGRAVITY
+==================================================
+
+Use this TRD and my existing landing page HTML as the technical and design source. Build the complete multi-page portfolio website for Sahil Gaund.
+
+The final website must look like a futuristic AI operating system, not a normal portfolio.
+
+Use React, TypeScript, Tailwind CSS, Framer Motion, Three.js, and Lucide React.
+
+Preserve the landing page’s dark holographic particle universe style, glassmorphism HUD panels, scanlines, vignette, neon accents, and cinematic feeling.
+
+Create all pages:
+- Home
+- About
+- Projects
+- Skills
+- Certifications
+- GitHub
+- Resume
+- Achievements
+- Contact
+
+Use reusable components and data files.
+
+Do not invent fake experience.
+Do not expose API keys.
+Do not create a basic layout.
+Make it recruiter-friendly, responsive, polished, and deployable.

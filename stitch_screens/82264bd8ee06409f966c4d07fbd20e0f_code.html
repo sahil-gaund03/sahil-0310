@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Project Archive | Aether.OS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        :root {
+            --scanline-color: rgba(255, 255, 255, 0.03);
+        }
+        body {
+            background-color: #131317;
+            overflow-x: hidden;
+            color: #e5e1e7;
+        }
+        .scanlines {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to bottom, transparent 50%, var(--scanline-color) 51%);
+            background-size: 100% 4px;
+            z-index: 100;
+            pointer-events: none;
+            mix-blend-mode: overlay;
+        }
+        .vignette {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle, transparent 40%, rgba(0,0,0,0.8) 100%);
+            z-index: 99;
+            pointer-events: none;
+        }
+        .glass-panel {
+            backdrop-filter: blur(20px);
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .shimmer-btn {
+            position: relative;
+            overflow: hidden;
+        }
+        .shimmer-btn::after {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%; width: 200%; height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            transform: rotate(45deg);
+            animation: shimmer 4s infinite;
+        }
+        @keyframes shimmer {
+            0% { transform: translateX(-150%) rotate(45deg); }
+            100% { transform: translateX(150%) rotate(45deg); }
+        }
+        .glow-hover:hover {
+            box-shadow: 0 0 20px rgba(189, 194, 255, 0.2);
+            border-color: #bdc2ff;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .ping-active {
+            position: relative;
+        }
+        .ping-active::after {
+            content: '';
+            position: absolute;
+            width: 100%; height: 100%;
+            border-radius: 50%;
+            background: currentColor;
+            opacity: 0.4;
+            animation: ping 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
+        }
+        @keyframes ping {
+            75%, 100% { transform: scale(2.5); opacity: 0; }
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "tertiary": "#4edea3",
+                      "secondary-container": "#03c6b2",
+                      "on-primary-fixed-variant": "#2f3aa3",
+                      "text-dim": "rgba(255, 255, 255, 0.6)",
+                      "surface-bright": "#39393d",
+                      "accent-blue": "#60a5fa",
+                      "secondary-fixed-dim": "#3cddc7",
+                      "on-error": "#690005",
+                      "on-secondary": "#003731",
+                      "inverse-surface": "#e5e1e7",
+                      "on-error-container": "#ffdad6",
+                      "background": "#131317",
+                      "surface-variant": "#353438",
+                      "surface-container-high": "#2a292e",
+                      "secondary-fixed": "#62fae3",
+                      "accent-rose": "#e11d48",
+                      "primary-fixed": "#e0e0ff",
+                      "tertiary-fixed": "#6ffbbe",
+                      "error": "#ffb4ab",
+                      "on-tertiary": "#003824",
+                      "error-container": "#93000a",
+                      "accent-orange": "#fb923c",
+                      "tertiary-container": "#00aa76",
+                      "secondary": "#44e2cd",
+                      "surface-panel": "rgba(10, 10, 12, 0.75)",
+                      "accent-pink": "#f472b6",
+                      "inverse-on-surface": "#313034",
+                      "on-primary-fixed": "#000767",
+                      "surface-container-lowest": "#0e0e11",
+                      "on-tertiary-container": "#003522",
+                      "on-secondary-fixed": "#00201c",
+                      "surface-container": "#201f23",
+                      "on-secondary-container": "#004d44",
+                      "outline-variant": "#454653",
+                      "outline": "#908f9e",
+                      "on-tertiary-fixed-variant": "#005236",
+                      "border-subtle": "rgba(255, 255, 255, 0.08)",
+                      "surface": "#131317",
+                      "on-surface-variant": "#c6c5d5",
+                      "on-surface": "#e5e1e7",
+                      "on-background": "#e5e1e7",
+                      "inverse-primary": "#4953bc",
+                      "text-muted": "rgba(255, 255, 255, 0.2)",
+                      "on-secondary-fixed-variant": "#005047",
+                      "on-tertiary-fixed": "#002113",
+                      "surface-dim": "#131317",
+                      "primary": "#bdc2ff",
+                      "primary-fixed-dim": "#bdc2ff",
+                      "tertiary-fixed-dim": "#4edea3",
+                      "surface-container-low": "#1b1b1f",
+                      "on-primary": "#131e8c",
+                      "primary-container": "#818cf8",
+                      "surface-container-highest": "#353438",
+                      "surface-tint": "#bdc2ff",
+                      "on-primary-container": "#101b8a"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "container-margin-mobile": "16px",
+                      "base": "4px",
+                      "container-margin-desktop": "24px",
+                      "gutter-component": "8px",
+                      "section-gap": "40px"
+              },
+              "fontFamily": {
+                      "body-md": ["Inter"],
+                      "hero-display": ["Inter"],
+                      "technical-data": ["JetBrains Mono"],
+                      "body-lg": ["Inter"],
+                      "hud-label": ["Inter"],
+                      "micro-metadata": ["JetBrains Mono"],
+                      "headline-lg": ["Inter"],
+                      "hero-display-mobile": ["Inter"]
+              },
+              "fontSize": {
+                      "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                      "hero-display": ["72px", {"lineHeight": "1.1", "letterSpacing": "-0.05em", "fontWeight": "600"}],
+                      "technical-data": ["10px", {"lineHeight": "1", "fontWeight": "400"}],
+                      "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "500"}],
+                      "hud-label": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                      "micro-metadata": ["9px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "400"}],
+                      "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                      "hero-display-mobile": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="font-body-md text-on-surface antialiased">
+<div class="scanlines"></div>
+<div class="vignette"></div>
+<!-- TopNavBar Shell -->
+<header class="fixed top-0 w-full z-50 border-b border-border-subtle bg-surface-panel backdrop-blur-xl shadow-[0_0_15px_rgba(189,194,255,0.1)]">
+<div class="flex justify-between items-center px-container-margin-desktop py-4 max-w-[1440px] mx-auto">
+<div class="flex items-center gap-2">
+<span class="font-hero-display-mobile text-headline-lg-mobile tracking-tighter text-primary brightness-125">Aether.OS</span>
+</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="font-hud-label text-hud-label text-on-surface-variant hover:text-on-surface transition-colors" href="#">Systems</a>
+<a class="font-hud-label text-hud-label text-primary border-b-2 border-primary pb-1" href="#">Archive</a>
+<a class="font-hud-label text-hud-label text-on-surface-variant hover:text-on-surface transition-colors" href="#">Stack</a>
+<a class="font-hud-label text-hud-label text-on-surface-variant hover:text-on-surface transition-colors" href="#">Nodes</a>
+<a class="font-hud-label text-hud-label text-on-surface-variant hover:text-on-surface transition-colors" href="#">Neural</a>
+<a class="font-hud-label text-hud-label text-on-surface-variant hover:text-on-surface transition-colors" href="#">Link</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="hover:bg-white/5 p-2 rounded-md transition-all duration-300">
+<span class="material-symbols-outlined text-primary">terminal</span>
+</button>
+<button class="hover:bg-white/5 p-2 rounded-md transition-all duration-300">
+<span class="material-symbols-outlined text-primary">settings_input_component</span>
+</button>
+<button class="hidden md:block bg-primary text-on-primary px-4 py-1.5 rounded-full font-hud-label text-hud-label active:scale-95 duration-100">
+                    Execute_Resume
+                </button>
+</div>
+</div>
+</header>
+<!-- SideNavBar (HUD Overlay Style) -->
+<aside class="fixed left-0 top-0 h-full w-64 z-40 hidden lg:flex flex-col border-r border-border-subtle bg-surface-container-lowest backdrop-blur-2xl p-gutter-component space-y-4">
+<div class="pt-24 pb-8 flex flex-col items-center">
+<div class="w-16 h-16 rounded-full border-2 border-primary/30 p-1 mb-4">
+<img alt="Sahil Gaund - AI/ML Engineer" class="w-full h-full rounded-full object-cover grayscale brightness-125" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCKiwmFT6aILdrqgUg0X0szYWR13-A1Fp6W-M2dwydZZCVaS0-e30WckUlcKDBZxWgCLgQ9NrN7kJyBPc14ECfQLpjCPcWowQjYMizR5dT1dS2Pz4BRpdcawfo9Mns507FW8tdpBNTJboUeOJzzQ0yN7baIlru_IaoQs5HJQVv0_nwyRXiXjkMk9ugzvs2KrZPh67b95ykZKf9TDcIIgZR1RZI44UP7zKo936zKWMMyZ7XjyhRPUDC9DWRggvt7pHgT7qVoikAgY4aC"/>
+</div>
+<h2 class="font-hero-display text-headline-lg text-primary text-center">GAUND_S</h2>
+<p class="font-technical-data text-technical-data text-tertiary">AI/ML_CORE_v2.0</p>
+</div>
+<nav class="flex-1 space-y-2">
+<a class="flex items-center gap-3 px-4 py-3 rounded-md transition-all duration-200 hover:bg-surface-variant/30 text-text-dim hover:text-on-surface hover:translate-x-1" href="#">
+<span class="material-symbols-outlined text-primary">data_object</span>
+<span class="font-technical-data text-technical-data">Core_System</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-md transition-all duration-200 bg-primary-container/20 text-primary border-r-2 border-primary" href="#">
+<span class="material-symbols-outlined">rocket_launch</span>
+<span class="font-technical-data text-technical-data">Project_Vault</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-md transition-all duration-200 hover:bg-surface-variant/30 text-text-dim hover:text-on-surface hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">memory</span>
+<span class="font-technical-data text-technical-data">Tech_Stack</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-md transition-all duration-200 hover:bg-surface-variant/30 text-text-dim hover:text-on-surface hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">verified</span>
+<span class="font-technical-data text-technical-data">Credential_Link</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-md transition-all duration-200 hover:bg-surface-variant/30 text-text-dim hover:text-on-surface hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">terminal</span>
+<span class="font-technical-data text-technical-data">Git_Command</span>
+</a>
+</nav>
+<button class="w-full shimmer-btn bg-tertiary text-on-tertiary py-3 rounded-md font-technical-data text-technical-data font-bold tracking-widest">
+            NEURAL_SYNC
+        </button>
+<div class="border-t border-border-subtle pt-4 space-y-2">
+<a class="flex items-center gap-3 px-4 py-2 text-text-dim hover:text-on-surface" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-technical-data text-technical-data">Settings</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-text-dim hover:text-on-surface" href="#">
+<span class="material-symbols-outlined">power_settings_new</span>
+<span class="font-technical-data text-technical-data">Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="lg:pl-64 pt-24 pb-12 min-h-screen relative z-10">
+<div class="max-w-[1200px] mx-auto px-container-margin-desktop">
+<!-- Hero Section -->
+<section class="mb-section-gap">
+<div class="flex items-center gap-4 mb-2">
+<span class="w-12 h-[1px] bg-primary"></span>
+<span class="font-micro-metadata text-micro-metadata text-primary uppercase tracking-[0.2em]">Repository Level 01</span>
+</div>
+<h1 class="font-hero-display text-headline-lg md:text-hero-display text-on-surface mb-6">Project Archive</h1>
+<p class="font-body-lg text-body-lg text-text-dim max-w-2xl border-l-2 border-primary-container pl-6 py-2">
+                    A curated selection of machine learning architectures, deep-space telemetry visualizations, and algorithmic risk systems developed within the Aether ecosystem.
+                </p>
+</section>
+<!-- Projects Grid -->
+<section class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter-component md:gap-8">
+<!-- Project Card 1 -->
+<article class="glass-panel glow-hover rounded-xl p-6 group transition-all duration-500 relative flex flex-col">
+<div class="absolute top-4 right-4 flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-tertiary ping-active"></div>
+<span class="font-micro-metadata text-micro-metadata text-tertiary">LIVE_SYSTEM</span>
+</div>
+<div class="mb-6 rounded-lg overflow-hidden border border-border-subtle aspect-video">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A futuristic digital interface displaying a 3D visualization of a distant exoplanet surrounded by orbiting satellite telemetry data. The aesthetic is deep cosmic dark with glowing cyan and violet neon lines tracing orbital paths. High-fidelity UI elements like spectral analysis graphs and data readout panels float in the foreground. The overall mood is cold, technological, and exploratory." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCUCwBcb4i68kwOfUF2R0auGV9NFJLhor5dtUvF2gNNzNF6ZxNYdCN3dRfEBMwZSavD9O40_BFVJeCENtx1CylLEP439c8SPWrN6JXftiBeUkzkEBuA3GswgHt93JQSi52PbYqVWljolsrnoV9L9nCEKqLQuGo_qBgay0O0AVLziCXwrxagsBtPWqchX0yU3wgb2ELbPKkRczxSkWKecSB0gESXGlczuVSevTCZ-ewKsVhcIsnUlebHVDLVKKmpK7WY9XUDxaxR7iVF"/>
+</div>
+<span class="font-micro-metadata text-micro-metadata text-primary uppercase tracking-widest mb-1">Space-Tech // AI</span>
+<h3 class="font-headline-lg text-headline-lg text-on-surface mb-4">AstroVision ExoLab AI</h3>
+<p class="font-body-md text-body-md text-text-dim mb-6 flex-1">
+                        Integrating NASA API data streams with 3D visualization engines for real-time exoplanetary atmospheric analysis.
+                    </p>
+<div class="flex flex-wrap gap-2 mb-6">
+<span class="font-technical-data text-technical-data bg-white/5 border border-border-subtle px-2 py-1 rounded">NASA_SDK</span>
+<span class="font-technical-data text-technical-data bg-white/5 border border-border-subtle px-2 py-1 rounded">Three.js</span>
+<span class="font-technical-data text-technical-data bg-white/5 border border-border-subtle px-2 py-1 rounded">PyTorch</span>
+</div>
+<div class="flex justify-between items-center">
+<button class="font-hud-label text-hud-label text-primary flex items-center gap-2 group/btn">
+                            SOURCE_CODE 
+                            <span class="material-symbols-outlined text-[16px] group-hover/btn:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+<span class="font-micro-metadata text-micro-metadata text-text-muted">v.4.0.2</span>
+</div>
+</article>
+<!-- Project Card 2 -->
+<article class="glass-panel glow-hover rounded-xl p-6 group transition-all duration-500 relative flex flex-col">
+<div class="mb-6 rounded-lg overflow-hidden border border-border-subtle aspect-video">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A complex astronomical dashboard showing multi-layered celestial data visualizations. The screen is filled with star charts, planetary alignment vectors, and real-time solar flare activity graphs in a dark mode palette of navy and electric blue. Transparent UI panels overlap with glowing data points representing deep space objects. The atmosphere is that of a high-tech mission control center." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPZEiorBnlJJO9qdXTHgqsX4vFIGXf10AE-CnJ8K_w1KO9jhIJrmYrVvaS01QRRcZQWX2j9t71qcBfZa0p-KKj9tNLiEGf2T6IKkBKrGy0Ohb1XrWGWqVpwx7HC-KgzHLBJK-3VCSEaG7kJIT_hv0fPjZb0EgxjnFiEkgwK8FH9gELnt3dkmoIg66J2viVra7nrFVsB1MIZ7iYGkvT-6SEUnOA85adVybk7TvsMtBqDRQucbgd0FYgEFkldTmnkLXGshveXVD7eskO"/>
+</div>
+<span class="font-micro-metadata text-micro-metadata text-accent-blue uppercase tracking-widest mb-1">Data Viz // Celestial</span>
+<h3 class="font-headline-lg text-headline-lg text-on-surface mb-4">NASA Space Dashboard</h3>
+<p class="font-body-md text-body-md text-text-dim mb-6 flex-1">
+                        High-fidelity dashboard for celestial event tracking, mapping satellite trajectories and deep-space telemetry.
+                    </p>
+<div class="flex flex-wrap gap-2 mb-6">
+<span class="font-technical-data text-technical-data bg-white/5 border border-border-subtle px-2 py-1 rounded">D3.js</span>
+<span class="font-technical-data text-technical-data bg-white/5 border border-border-subtle px-2 py-1 rounded">WebSockets</span>
+<span class="font-technical-data text-technical-data bg-white/5 border border-border-subtle px-2 py-1 rounded">GeoJSON</span>
+</div>
+<div class="flex justify-between items-center">
+<button class="font-hud-label text-hud-label text-primary flex items-center gap-2 group/btn">
+                            SOURCE_CODE 
+                            <span class="material-symbols-outlined text-[16px] group-hover/btn:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+<span class="font-micro-metadata text-micro-metadata text-text-muted">v.2.1.0</span>
+</div>
+</article>
+<!-- Project Card 3 -->
+<article class="glass-panel glow-hover rounded-xl p-6 group transition-all duration-500 relative flex flex-col">
+<div class="mb-6 rounded-lg overflow-hidden border border-border-subtle aspect-video">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A sleek financial analytics interface presenting predictive modeling for bank customer behavior. The UI features elegant line graphs and heatmaps in shades of emerald green and dark grey. Digital icons representing customer profiles and risk scores are displayed with a subtle glassmorphism effect. The design is clean, professional, and data-dense, evoking a sense of high-end financial intelligence." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7bedR5XvI0xY6i_GjNKIzbbXDCgdmHSn36KuHUQk84pTM_qYb3T57MAZWK3zN4q_csJDsZVq4PMBtyRbe3RKDLvDr2ALlZFmk6u9WbR5ZgiMeXBQME85G5QcTUC33vpEaN7m2JBL8cy_Q3-d9G652DQ0v4OAEYp0651I616SLBJqMJE7eqDcyRlzLg0MdsRtqT-mUFgR3_4J0eJvSmHheC26HUtlHQOV_E26aPJw_moj9nwz902Dw_k252marLoJbOSXcCrgnAent"/>
+</div>
+<span class="font-micro-metadata text-micro-metadata text-accent-orange uppercase tracking-widest mb-1">ML // Fintech</span>
+<h3 class="font-headline-lg text-headline-lg text-on-surface mb-4">Bank Churn Prediction</h3>
+<p class="font-body-md text-body-md text-text-dim mb-6 flex-1">
+                        Predictive machine learning pipeline analyzing behavioral patterns to anticipate customer attrition with 94% accuracy.
+                    </p>
+<div class="flex flex-wrap gap-2 mb-6">
+<span class="font-technical-data text-technical-data bg-white/5 border border-border-subtle px-2 py-1 rounded">Scikit-Learn</span>
+<span class="font-technical-data text-technical-data bg-white/5 border border-border-subtle px-2 py-1 rounded">XGBoost</span>
+<span class="font-technical-data text-technical-data bg-white/5 border border-border-subtle px-2 py-1 rounded">Python</span>
+</div>
+<div class="flex justify-between items-center">
+<button class="font-hud-label text-hud-label text-primary flex items-center gap-2 group/btn">
+                            SOURCE_CODE 
+                            <span class="material-symbols-outlined text-[16px] group-hover/btn:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+<span class="font-micro-metadata text-micro-metadata text-text-muted">v.1.5.8</span>
+</div>
+</article>
+<!-- Project Card 4 -->
+<article class="glass-panel glow-hover rounded-xl p-6 group transition-all duration-500 relative flex flex-col">
+<div class="mb-6 rounded-lg overflow-hidden border border-border-subtle aspect-video">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A futuristic risk assessment terminal showing complex nodes and connections between credit data points. The palette is a sophisticated mix of charcoal grey and amber highlights. Warning indicators and probability bars shimmer with a soft outer glow. The interface looks like a secure, high-stakes military or banking system for automated decision-making." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC1WJy6kcizh6EUEnVOvo7WTqfLtqt-Ngvmgp8jvFHyyE6MxnfYjo13Vorp0FHMk8ge6lk5rIb6TadarC1fV8JwZ_ShvBAqE9sUduSsqeNO7-9T1paySm9BXtUhJaKPbyC1AfT91p3yRZYhC-Be-JWMjBvlQWyGXZx26sdhvfFRPF_4C6Ttkkx_uDzfgNmGnmW-c_DvopCMyaug5WYsFmTkVbl53lzBaEV9hpZSvzn6iKgW5exZ_lDlGNJ47zN-qEGWbAUOjhI2GoXR"/>
+</div>
+<span class="font-micro-metadata text-micro-metadata text-accent-rose uppercase tracking-widest mb-1">Risk // Finance</span>
+<h3 class="font-headline-lg text-headline-lg text-on-surface mb-4">Smart Loan Risk System</h3>
+<p class="font-body-md text-body-md text-text-dim mb-6 flex-1">
+                        Algorithmic risk evaluation system utilizing historical fiscal data to automate creditworthiness assessments.
+                    </p>
+<div class="flex flex-wrap gap-2 mb-6">
+<span class="font-technical-data text-technical-data bg-white/5 border border-border-subtle px-2 py-1 rounded">FastAPI</span>
+<span class="font-technical-data text-technical-data bg-white/5 border border-border-subtle px-2 py-1 rounded">RandomForest</span>
+<span class="font-technical-data text-technical-data bg-white/5 border border-border-subtle px-2 py-1 rounded">PostgreSQL</span>
+</div>
+<div class="flex justify-between items-center">
+<button class="font-hud-label text-hud-label text-primary flex items-center gap-2 group/btn">
+                            SOURCE_CODE 
+                            <span class="material-symbols-outlined text-[16px] group-hover/btn:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+<span class="font-micro-metadata text-micro-metadata text-text-muted">v.2.0.1</span>
+</div>
+</article>
+<!-- Project Card 5 -->
+<article class="glass-panel glow-hover rounded-xl p-6 group transition-all duration-500 relative flex flex-col">
+<div class="mb-6 rounded-lg overflow-hidden border border-border-subtle aspect-video">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A digital encryption and message processing interface. Text fragments and binary code drift through a layered glass-like environment. The primary colors are deep purple and neon pink. Scanning lasers and data packets are visualized as moving light streaks. The design suggests high-speed natural language processing and cryptographic analysis." src="https://lh3.googleusercontent.com/aida-public/AB6AXuARB01-T6JWuI6TxSZg4IeHgkavJ2zpIuiN6P6gPyMK-Sygmnih9QLzARR8dq1ZmJDPGPlwRwGuDdJf2WTWn_hXbAWwCAfmg4-RCf6Q4AIh1xYmuRoBVV7G3hT-jKpPa381ryvK8USir-roymokOZaXJtkWbDKrOVPJNoc8hcFxTCdJEJo7fp-J7Ae0BwvgfjtQIuwD1hE6-XLQ0hnEC0iQ7r1DTw7vndTL4rjkcqZ7jp8mHL7rli4C3spxG7RDXisRR1Nl30hRtBJR"/>
+</div>
+<span class="font-micro-metadata text-micro-metadata text-accent-pink uppercase tracking-widest mb-1">NLP // Security</span>
+<h3 class="font-headline-lg text-headline-lg text-on-surface mb-4">AI Spam Detection</h3>
+<p class="font-body-md text-body-md text-text-dim mb-6 flex-1">
+                        Neural network classifier trained on massive text corpora to detect and quarantine sophisticated phishing attempts.
+                    </p>
+<div class="flex flex-wrap gap-2 mb-6">
+<span class="font-technical-data text-technical-data bg-white/5 border border-border-subtle px-2 py-1 rounded">NLP</span>
+<span class="font-technical-data text-technical-data bg-white/5 border border-border-subtle px-2 py-1 rounded">TensorFlow</span>
+<span class="font-technical-data text-technical-data bg-white/5 border border-border-subtle px-2 py-1 rounded">NLTK</span>
+</div>
+<div class="flex justify-between items-center">
+<button class="font-hud-label text-hud-label text-primary flex items-center gap-2 group/btn">
+                            SOURCE_CODE 
+                            <span class="material-symbols-outlined text-[16px] group-hover/btn:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+<span class="font-micro-metadata text-micro-metadata text-text-muted">v.1.1.2</span>
+</div>
+</article>
+<!-- Project Card 6 -->
+<article class="glass-panel glow-hover rounded-xl p-6 group transition-all duration-500 relative flex flex-col">
+<div class="mb-6 rounded-lg overflow-hidden border border-border-subtle aspect-video">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A cyber-security monitoring wall with real-time threat detection alerts popping up in red and gold. Hexagonal patterns form a protective grid over a digital map of a city. The UI includes biometric scanner graphics and secure connection indicators. The overall mood is intense, vigilant, and highly advanced, fitting an AI-driven security suite." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2i9UHwNC0tB6BcJUVL-Xz2xQ1Bbwa9wW0FY1IbEYlVK20d3sAQsnjObpq9PqTFpjYgPb2FaTozNA-ujGJoUk4yEyueQ8n6YXfxEgHybj82qr0XF1PPsm4Yp3Z4kekXypHh8lbb40BPynctw5vLgTgM-kKnbSwSEe1P07MmIvJphQjaJyiSScX3eKNiDTiKFFEHb_2Er1FBrr_7pdwOIZt_F3bMUhAU6LbgAGtXTVonlgT5PCKMvv_93iDbGXKmeNnQqEM-rrwnha2"/>
+</div>
+<span class="font-micro-metadata text-micro-metadata text-tertiary uppercase tracking-widest mb-1">Cyber-Sec // AI</span>
+<h3 class="font-headline-lg text-headline-lg text-on-surface mb-4">ScamShield AI</h3>
+<p class="font-body-md text-body-md text-text-dim mb-6 flex-1">
+                        Advanced multi-modal AI security suite designed to identify and block fraudulent communication patterns in real-time.
+                    </p>
+<div class="flex flex-wrap gap-2 mb-6">
+<span class="font-technical-data text-technical-data bg-white/5 border border-border-subtle px-2 py-1 rounded">Transformers</span>
+<span class="font-technical-data text-technical-data bg-white/5 border border-border-subtle px-2 py-1 rounded">Node.js</span>
+<span class="font-technical-data text-technical-data bg-white/5 border border-border-subtle px-2 py-1 rounded">BERT</span>
+</div>
+<div class="flex justify-between items-center">
+<button class="font-hud-label text-hud-label text-primary flex items-center gap-2 group/btn">
+                            SOURCE_CODE 
+                            <span class="material-symbols-outlined text-[16px] group-hover/btn:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+<span class="font-micro-metadata text-micro-metadata text-text-muted">v.0.9.5-beta</span>
+</div>
+</article>
+<!-- Additional Rows... (Continuing for all 10) -->
+<!-- Project Card 7 -->
+<article class="glass-panel glow-hover rounded-xl p-6 group transition-all duration-500 relative flex flex-col">
+<div class="mb-6 rounded-lg overflow-hidden border border-border-subtle aspect-video">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A healthcare data analysis platform featuring intricate medical icons and patient demographic maps. The aesthetic is clinical yet futuristic, using soft white and teal light. Statistical bar charts and correlation matrices are displayed within frosted glass panels. The mood is precise, humanitarian, and data-driven." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFs6qhRU4x1D1d0ajfpgPkNEh6uyDCMnzd9u4f19vm9HWJSxmrlVVH8wEHK7X8uziA9TzQi8t5-3FkkzRD1E6MdytSEWBWcMflW2mv2N4p1rMhnoH490jdUTDJMpiZHU-d7hbx4zAuhWFX6CkJ7t6lMl3UBumQFeHRE4FaxYoSwAEYyJ8TUCjmsXJUJRShqlpjdr-snSwodyPw1_KihrlqufthF5wwEl12RW95MM855AE4-OoYBFrAxogxBWw07EeOuyA2mZaWaKa9"/>
+</div>
+<span class="font-micro-metadata text-micro-metadata text-secondary-container uppercase tracking-widest mb-1">Healthcare // Data</span>
+<h3 class="font-headline-lg text-headline-lg text-on-surface mb-4">HHS Program Analytics</h3>
+<p class="font-body-md text-body-md text-text-dim mb-6 flex-1">
+                        Comprehensive data analysis for the Unaccompanied Alien Children Program, optimizing resource allocation through EDA.
+                    </p>
+<div class="flex flex-wrap gap-2 mb-6">
+<span class="font-technical-data text-technical-data bg-white/5 border border-border-subtle px-2 py-1 rounded">Pandas</span>
+<span class="font-technical-data text-technical-data bg-white/5 border border-border-subtle px-2 py-1 rounded">Matplotlib</span>
+<span class="font-technical-data text-technical-data bg-white/5 border border-border-subtle px-2 py-1 rounded">Statistics</span>
+</div>
+<div class="flex justify-between items-center">
+<button class="font-hud-label text-hud-label text-primary flex items-center gap-2 group/btn">
+                            SOURCE_CODE 
+                            <span class="material-symbols-outlined text-[16px] group-hover/btn:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+<span class="font-micro-metadata text-micro-metadata text-text-muted">v.1.0.0</span>
+</div>
+</article>
+<!-- Project Card 8 -->
+<article class="glass-panel glow-hover rounded-xl p-6 group transition-all duration-500 relative flex flex-col">
+<div class="mb-6 rounded-lg overflow-hidden border border-border-subtle aspect-video">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A website analytics dashboard showing user flow diagrams and traffic conversion funnels. The color palette is dark with vibrant neon orange and blue highlights indicating high-activity zones. Geometric UI components and technical readouts create a sense of deep performance monitoring. The style is modern, technical, and analytical." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMW7HovSx4aF4znqpuZ1U3pjJdvU_I9J3ulkgAwQHz6F_DGNnsBYh5l5MpVcqbhxln6m0FLZCeufrEtqqSeLiHUBMgnHDo8XqR5cq_MKUVGPAEgSE4XtsyEU2z5TyMhiSYQ_5MGnsJkSNVg7JBtJoaKYqbCvoPWvSf7ePbZl5Lefgl4xtefdRy2nI-TXcHrTT01EsWCNz7oLOh7JX3SLxAKhy70FhvGBie1SjVZpFimWeBXp0JrBFvs9robHotOFsESPTKN4nGm_0o"/>
+</div>
+<span class="font-micro-metadata text-micro-metadata text-primary-container uppercase tracking-widest mb-1">SQL // Web Analytics</span>
+<h3 class="font-headline-lg text-headline-lg text-on-surface mb-4">Website Performance EDA</h3>
+<p class="font-body-md text-body-md text-text-dim mb-6 flex-1">
+                        Deep-dive SQL analysis into web traffic patterns and user conversion metrics to drive design optimizations.
+                    </p>
+<div class="flex flex-wrap gap-2 mb-6">
+<span class="font-technical-data text-technical-data bg-white/5 border border-border-subtle px-2 py-1 rounded">SQL</span>
+<span class="font-technical-data text-technical-data bg-white/5 border border-border-subtle px-2 py-1 rounded">BigQuery</span>
+<span class="font-technical-data text-technical-data bg-white/5 border border-border-subtle px-2 py-1 rounded">Tableau</span>
+</div>
+<div class="flex justify-between items-center">
+<button class="font-hud-label text-hud-label text-primary flex items-center gap-2 group/btn">
+                            SOURCE_CODE 
+                            <span class="material-symbols-outlined text-[16px] group-hover/btn:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+<span class="font-micro-metadata text-micro-metadata text-text-muted">v.3.4.0</span>
+</div>
+</article>
+<!-- Project Card 9 -->
+<article class="glass-panel glow-hover rounded-xl p-6 group transition-all duration-500 relative flex flex-col">
+<div class="mb-6 rounded-lg overflow-hidden border border-border-subtle aspect-video">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A entertainment data visualization interface focused on streaming content. A dark red and black theme reflects the Netflix brand aesthetic, featuring cinematic posters arranged in a generative grid with overlayed statistical insights about genre popularity and watch times. The UI is fluid, modern, and entertainment-focused." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDXiwVTJ1b5hUHNADeJN2sBV7GjdQGW7rQFV99-mCYZlj_M6PWglfIGuptL2CCFVrPV5yV7uqbOzNMIOZdI2pgwf_l5Tmnec-n-DtusJKyFhbUZxUN3p6orWjYVT8WOPfUw_4vm3pTbiEv5FFl2d9n1kWpAbSb5Qy7JCjYbR5sdv8L7PFAdacQYN6NvHeZIXZu6AbmD0y71JXqu7NH1rR9v9aFEcK9BtYh_CVRsDpNbMOHP9hgJi4dpzruaB1Gp7NruP7w_9XEWlujg"/>
+</div>
+<span class="font-micro-metadata text-micro-metadata text-accent-rose uppercase tracking-widest mb-1">EDA // Python</span>
+<h3 class="font-headline-lg text-headline-lg text-on-surface mb-4">Netflix Content Strategy</h3>
+<p class="font-body-md text-body-md text-text-dim mb-6 flex-1">
+                        Exploratory data analysis of the global Netflix library, identifying trends in regional content production and genre shifts.
+                    </p>
+<div class="flex flex-wrap gap-2 mb-6">
+<span class="font-technical-data text-technical-data bg-white/5 border border-border-subtle px-2 py-1 rounded">Pandas</span>
+<span class="font-technical-data text-technical-data bg-white/5 border border-border-subtle px-2 py-1 rounded">Seaborn</span>
+<span class="font-technical-data text-technical-data bg-white/5 border border-border-subtle px-2 py-1 rounded">Jupyter</span>
+</div>
+<div class="flex justify-between items-center">
+<button class="font-hud-label text-hud-label text-primary flex items-center gap-2 group/btn">
+                            SOURCE_CODE 
+                            <span class="material-symbols-outlined text-[16px] group-hover/btn:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+<span class="font-micro-metadata text-micro-metadata text-text-muted">v.1.0.1</span>
+</div>
+</article>
+</section>
+</div>
+</main>
+<!-- Footer Shell -->
+<footer class="relative w-full py-8 mt-section-gap border-t border-border-subtle bg-surface-container-low backdrop-blur-md z-10">
+<div class="flex flex-col md:flex-row justify-between items-center px-container-margin-desktop gap-4 max-w-[1440px] mx-auto">
+<div class="flex items-center gap-4">
+<span class="font-technical-data text-on-surface text-headline-lg">AETHER_OS</span>
+<span class="font-micro-metadata text-micro-metadata uppercase tracking-widest text-text-muted">© 2024 SAHIL_GAUND // KERNEL_v2.0</span>
+</div>
+<div class="flex items-center gap-6">
+<a class="font-micro-metadata text-micro-metadata uppercase tracking-widest text-text-muted hover:text-on-surface hover:tracking-[0.2em] duration-500" href="#">GitHub</a>
+<a class="font-micro-metadata text-micro-metadata uppercase tracking-widest text-secondary underline hover:tracking-[0.2em] duration-500" href="#">LinkedIn</a>
+<a class="font-micro-metadata text-micro-metadata uppercase tracking-widest text-text-muted hover:text-on-surface hover:tracking-[0.2em] duration-500" href="#">Twitter</a>
+<a class="font-micro-metadata text-micro-metadata uppercase tracking-widest text-text-muted hover:text-on-surface hover:tracking-[0.2em] duration-500" href="#">Kaggle</a>
+</div>
+<div class="font-technical-data text-technical-data text-primary">
+                LATENCY: 12ms // STATUS: OPTIMAL
+            </div>
+</div>
+</footer>
+<script>
+        // Micro-interaction: Mouse tracking glow effect
+        document.addEventListener('mousemove', (e) => {
+            const glow = document.createElement('div');
+            // Optimization: Could use a single floating element instead of creating many
+        });
+
+        // Add visual interest to cards on scroll
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('article').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1)';
+            observer.observe(card);
+        });
+    </script>
+</body></html>

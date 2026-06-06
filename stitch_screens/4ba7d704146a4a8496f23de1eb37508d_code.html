@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Aether.OS // Technical Stack</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        @keyframes scanline {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100%); }
+        }
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        @keyframes ping-slow {
+            0% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.5); opacity: 0; }
+            100% { transform: scale(1); opacity: 0; }
+        }
+        .scanline-overlay {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(to bottom, transparent 50%, rgba(0, 0, 0, 0.1) 50%);
+            background-size: 100% 4px;
+            pointer-events: none;
+            z-index: 100;
+            mix-blend-mode: overlay;
+            opacity: 0.03;
+        }
+        .vignette {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle, transparent 40%, rgba(19, 19, 23, 0.8) 100%);
+            pointer-events: none;
+            z-index: 90;
+        }
+        .skill-chip:hover {
+            box-shadow: 0 0 15px rgba(189, 194, 255, 0.3);
+        }
+        .shimmer-btn::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 50%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transform: skewX(-20deg);
+            animation: shimmer 3s infinite;
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary": "#4edea3",
+                    "secondary-container": "#03c6b2",
+                    "on-primary-fixed-variant": "#2f3aa3",
+                    "text-dim": "rgba(255, 255, 255, 0.6)",
+                    "surface-bright": "#39393d",
+                    "accent-blue": "#60a5fa",
+                    "secondary-fixed-dim": "#3cddc7",
+                    "on-error": "#690005",
+                    "on-secondary": "#003731",
+                    "inverse-surface": "#e5e1e7",
+                    "on-error-container": "#ffdad6",
+                    "background": "#131317",
+                    "surface-variant": "#353438",
+                    "surface-container-high": "#2a292e",
+                    "secondary-fixed": "#62fae3",
+                    "accent-rose": "#e11d48",
+                    "primary-fixed": "#e0e0ff",
+                    "tertiary-fixed": "#6ffbbe",
+                    "error": "#ffb4ab",
+                    "on-tertiary": "#003824",
+                    "error-container": "#93000a",
+                    "accent-orange": "#fb923c",
+                    "tertiary-container": "#00aa76",
+                    "secondary": "#44e2cd",
+                    "surface-panel": "rgba(10, 10, 12, 0.75)",
+                    "accent-pink": "#f472b6",
+                    "inverse-on-surface": "#313034",
+                    "on-primary-fixed": "#000767",
+                    "surface-container-lowest": "#0e0e11",
+                    "on-tertiary-container": "#003522",
+                    "on-secondary-fixed": "#00201c",
+                    "surface-container": "#201f23",
+                    "on-secondary-container": "#004d44",
+                    "outline-variant": "#454653",
+                    "outline": "#908f9e",
+                    "on-tertiary-fixed-variant": "#005236",
+                    "border-subtle": "rgba(255, 255, 255, 0.08)",
+                    "surface": "#131317",
+                    "on-surface-variant": "#c6c5d5",
+                    "on-surface": "#e5e1e7",
+                    "on-background": "#e5e1e7",
+                    "inverse-primary": "#4953bc",
+                    "text-muted": "rgba(255, 255, 255, 0.2)",
+                    "on-secondary-fixed-variant": "#005047",
+                    "on-tertiary-fixed": "#002113",
+                    "surface-dim": "#131317",
+                    "primary": "#bdc2ff",
+                    "primary-fixed-dim": "#bdc2ff",
+                    "tertiary-fixed-dim": "#4edea3",
+                    "surface-container-low": "#1b1b1f",
+                    "on-primary": "#131e8c",
+                    "primary-container": "#818cf8",
+                    "surface-container-highest": "#353438",
+                    "surface-tint": "#bdc2ff",
+                    "on-primary-container": "#101b8a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container-margin-mobile": "16px",
+                    "base": "4px",
+                    "container-margin-desktop": "24px",
+                    "gutter-component": "8px",
+                    "section-gap": "40px"
+            },
+            "fontFamily": {
+                    "body-md": ["Inter"],
+                    "hero-display": ["Inter"],
+                    "technical-data": ["JetBrains Mono"],
+                    "body-lg": ["Inter"],
+                    "hud-label": ["Inter"],
+                    "micro-metadata": ["JetBrains Mono"],
+                    "headline-lg": ["Inter"],
+                    "hero-display-mobile": ["Inter"]
+            },
+            "fontSize": {
+                    "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "hero-display": ["72px", {"lineHeight": "1.1", "letterSpacing": "-0.05em", "fontWeight": "600"}],
+                    "technical-data": ["10px", {"lineHeight": "1", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "500"}],
+                    "hud-label": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "micro-metadata": ["9px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                    "hero-display-mobile": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-md overflow-x-hidden">
+<div class="scanline-overlay"></div>
+<div class="vignette"></div>
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 border-b border-border-subtle bg-surface-panel backdrop-blur-xl shadow-[0_0_15px_rgba(189,194,255,0.1)]">
+<div class="flex justify-between items-center px-container-margin-desktop py-4 max-w-[1440px] mx-auto">
+<div class="font-hero-display text-headline-lg text-primary tracking-tighter brightness-125">Aether.OS</div>
+<div class="hidden md:flex space-x-8">
+<a class="font-hud-label text-hud-label text-on-surface-variant hover:text-on-surface transition-colors" href="#">Systems</a>
+<a class="font-hud-label text-hud-label text-on-surface-variant hover:text-on-surface transition-colors" href="#">Archive</a>
+<a class="font-hud-label text-hud-label text-primary border-b-2 border-primary pb-1" href="#">Stack</a>
+<a class="font-hud-label text-hud-label text-on-surface-variant hover:text-on-surface transition-colors" href="#">Nodes</a>
+<a class="font-hud-label text-hud-label text-on-surface-variant hover:text-on-surface transition-colors" href="#">Neural</a>
+<a class="font-hud-label text-hud-label text-on-surface-variant hover:text-on-surface transition-colors" href="#">Link</a>
+</div>
+<div class="flex items-center space-x-4">
+<span class="material-symbols-outlined text-primary cursor-pointer hover:bg-white/5 p-2 rounded-md transition-all">terminal</span>
+<span class="material-symbols-outlined text-primary cursor-pointer hover:bg-white/5 p-2 rounded-md transition-all">settings_input_component</span>
+<button class="shimmer-btn relative overflow-hidden bg-gradient-to-r from-accent-orange to-accent-rose text-white font-hud-label text-hud-label px-6 py-2 rounded-full uppercase tracking-wider">Execute_Resume</button>
+</div>
+</div>
+</nav>
+<!-- SideNavBar (Desktop Only) -->
+<aside class="fixed left-0 top-0 h-full w-64 z-40 hidden lg:flex flex-col bg-surface-container-lowest backdrop-blur-2xl border-r border-border-subtle p-gutter-component space-y-4 pt-24">
+<div class="px-4 mb-8">
+<div class="font-technical-data text-technical-data text-primary mb-1">USER_AUTH_ID</div>
+<div class="font-hero-display text-headline-lg text-primary">GAUND_S</div>
+<div class="font-technical-data text-technical-data text-text-dim">AI/ML_CORE_v2.0</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center space-x-3 px-4 py-3 font-technical-data text-technical-data text-text-dim hover:text-on-surface hover:bg-surface-variant/30 hover:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined text-[18px]">data_object</span>
+<span>Core_System</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 font-technical-data text-technical-data text-text-dim hover:text-on-surface hover:bg-surface-variant/30 hover:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined text-[18px]">rocket_launch</span>
+<span>Project_Vault</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 font-technical-data text-technical-data bg-primary-container/20 text-primary border-r-2 border-primary" href="#">
+<span class="material-symbols-outlined text-[18px]">memory</span>
+<span>Tech_Stack</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 font-technical-data text-technical-data text-text-dim hover:text-on-surface hover:bg-surface-variant/30 hover:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+<span>Credential_Link</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 font-technical-data text-technical-data text-text-dim hover:text-on-surface hover:bg-surface-variant/30 hover:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined text-[18px]">terminal</span>
+<span>Git_Command</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 font-technical-data text-technical-data text-text-dim hover:text-on-surface hover:bg-surface-variant/30 hover:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined text-[18px]">contact_mail</span>
+<span>Comms_Link</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 font-technical-data text-technical-data text-text-dim hover:text-on-surface hover:bg-surface-variant/30 hover:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined text-[18px]">description</span>
+<span>ATS_Data</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 font-technical-data text-technical-data text-text-dim hover:text-on-surface hover:bg-surface-variant/30 hover:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined text-[18px]">timeline</span>
+<span>Milestones</span>
+</a>
+</nav>
+<div class="pt-4 border-t border-border-subtle">
+<button class="w-full bg-white/5 border border-primary/30 text-primary py-3 rounded-lg font-hud-label text-hud-label hover:bg-primary/10 transition-all flex items-center justify-center space-x-2">
+<span class="material-symbols-outlined text-[16px]">sync</span>
+<span>Neural_Sync</span>
+</button>
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="lg:ml-64 pt-24 min-h-screen">
+<div class="max-w-[1200px] mx-auto px-container-margin-desktop space-y-section-gap pb-20">
+<!-- Hero Section -->
+<section class="relative py-12 flex flex-col items-center text-center">
+<div class="absolute -z-10 top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-primary/10 blur-[120px] rounded-full"></div>
+<div class="font-micro-metadata text-micro-metadata text-primary uppercase tracking-[0.3em] mb-4">AETHER_KERNEL // MODULE_04</div>
+<h1 class="font-hero-display text-hero-display text-on-surface mb-6">Technical <span class="text-primary brightness-125">Stack</span></h1>
+<p class="font-body-lg text-body-lg text-text-dim max-w-2xl">
+                    A comprehensive neural map of core proficiencies driving the AI and data ecosystem, optimized for high-performance computing and neural architecture development.
+                </p>
+<div class="mt-10 flex space-x-4">
+<div class="flex items-center space-x-2 px-4 py-2 bg-surface-container-high border border-border-subtle rounded-full">
+<div class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></div>
+<span class="font-technical-data text-technical-data text-on-surface">SYSTEM_STATUS: OPTIMIZED</span>
+</div>
+<div class="flex items-center space-x-2 px-4 py-2 bg-surface-container-high border border-border-subtle rounded-full">
+<span class="font-technical-data text-technical-data text-on-surface">KERNEL_VERSION: 2.0.4-LTS</span>
+</div>
+</div>
+</section>
+<!-- Bento Grid Skills -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Programming -->
+<div class="group relative bg-surface-panel backdrop-blur-2xl border border-border-subtle rounded-xl p-8 hover:border-primary/40 transition-all duration-300">
+<div class="flex justify-between items-start mb-8">
+<div>
+<div class="font-micro-metadata text-micro-metadata text-primary mb-1 uppercase">Layer_01</div>
+<h3 class="font-headline-lg text-headline-lg">Programming</h3>
+</div>
+<span class="material-symbols-outlined text-primary text-3xl opacity-50">code</span>
+</div>
+<div class="flex flex-wrap gap-3">
+<span class="skill-chip flex items-center space-x-2 px-4 py-2 rounded-lg bg-white/5 border border-border-subtle font-technical-data text-[12px] text-on-surface-variant hover:text-primary hover:bg-primary/10 transition-all duration-200">
+<img alt="Python" class="w-4 h-4" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7bhrZ5LwZLt5cVBEjbf8igLhXofM6ucrlewaVDucltlHgHS8gLepr8xryvBwR7NXAofyEJc_e-9j0yuRECphWtAQDLKoSEVXas6BErXSla-YsdiPZafaiqX7mi__Yvy_SRhzkCqqlYUvmtxjOb8RiGJBTSSPvyx-adnXjJ8uOFq6WGblJGwbsqOWdKkCQZG4mpBxvhjglmfYnrxL07IujSqKQMJM1_E7lnk5dvt5_kkxO1Z2HSbJ1JmF3lv_2UntOBY-o8Rv_LNnc"/>
+<span>Python</span>
+</span>
+<span class="skill-chip flex items-center space-x-2 px-4 py-2 rounded-lg bg-white/5 border border-border-subtle font-technical-data text-[12px] text-on-surface-variant hover:text-primary hover:bg-primary/10 transition-all duration-200">
+<span class="material-symbols-outlined text-[14px]">database</span>
+<span>SQL</span>
+</span>
+<span class="skill-chip flex items-center space-x-2 px-4 py-2 rounded-lg bg-white/5 border border-border-subtle font-technical-data text-[12px] text-on-surface-variant hover:text-primary hover:bg-primary/10 transition-all duration-200">
+<img alt="C++" class="w-4 h-4" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1bKcQhXm4cvvP09OJ8tdto7ybR0R_fgW-UxKNoi9D97YIj0Kbrm_gdbdJmTDQyhHp5lG24AKt2oEP6PhFIFWu6-mNcm1iYceo3Al2uwM-ucSlAb1dPb6rR3i4GmHuFZYTTrYmxTzYpIehj3tfSyJ8ODC40XKGNzRh8ne8Q1nDPhOx2La56LrN_QVPPlc0N20UPguj7jATSaRV4kYdtL3-18MfEtLkoFtDuT8vTF0azn30B5X1Olc3PyRu6U4uKgxgrIIujhq-MvjJ"/>
+<span>C++</span>
+</span>
+<span class="skill-chip flex items-center space-x-2 px-4 py-2 rounded-lg bg-white/5 border border-border-subtle font-technical-data text-[12px] text-on-surface-variant hover:text-primary hover:bg-primary/10 transition-all duration-200">
+<span class="material-symbols-outlined text-[14px]">html</span>
+<span>HTML/CSS</span>
+</span>
+<span class="skill-chip flex items-center space-x-2 px-4 py-2 rounded-lg bg-white/5 border border-border-subtle font-technical-data text-[12px] text-on-surface-variant hover:text-primary hover:bg-primary/10 transition-all duration-200">
+<img alt="JS" class="w-4 h-4" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_WEscm_adR2qKSFPNWrkQgaGSk3bxvZjj538pHpvmNmCZGt1FR8eF1s8lnqdZCOY-lwDOunQ0rXA6hpm3QFZxZKzrrz8pi0E8bkx2QqRyUC-pwIW6DGbPg5I4R5ZkppnF0ljZXs09lffwAIpqBe4BcBhzk07iHyKgaYdm_c1cu_P3USatgVr51ohVIWVVsa7K8UKvkoXjwkfZqVQq_kLjPVTCnNlBZbsQ29yKFM-0AC09ua73ZRBfD1TJTRsnC7ZZXt-ewYyRT5G_"/>
+<span>JS</span>
+</span>
+</div>
+<div class="mt-8 pt-6 border-t border-border-subtle flex items-center justify-between text-micro-metadata font-micro-metadata text-text-muted">
+<span>LOAD_PRIORITY: CRITICAL</span>
+<span>LATENCY: 0.2ms</span>
+</div>
+</div>
+<!-- Data Science -->
+<div class="group relative bg-surface-panel backdrop-blur-2xl border border-border-subtle rounded-xl p-8 hover:border-tertiary/40 transition-all duration-300">
+<div class="flex justify-between items-start mb-8">
+<div>
+<div class="font-micro-metadata text-micro-metadata text-tertiary mb-1 uppercase">Layer_02</div>
+<h3 class="font-headline-lg text-headline-lg">Data Science</h3>
+</div>
+<span class="material-symbols-outlined text-tertiary text-3xl opacity-50">analytics</span>
+</div>
+<div class="flex flex-wrap gap-3">
+<span class="skill-chip flex items-center space-x-2 px-4 py-2 rounded-lg bg-white/5 border border-border-subtle font-technical-data text-[12px] text-on-surface-variant hover:text-tertiary hover:bg-tertiary/10 transition-all duration-200">
+<span>Pandas</span>
+</span>
+<span class="skill-chip flex items-center space-x-2 px-4 py-2 rounded-lg bg-white/5 border border-border-subtle font-technical-data text-[12px] text-on-surface-variant hover:text-tertiary hover:bg-tertiary/10 transition-all duration-200">
+<span>NumPy</span>
+</span>
+<span class="skill-chip flex items-center space-x-2 px-4 py-2 rounded-lg bg-white/5 border border-border-subtle font-technical-data text-[12px] text-on-surface-variant hover:text-tertiary hover:bg-tertiary/10 transition-all duration-200">
+<span>Matplotlib</span>
+</span>
+<span class="skill-chip flex items-center space-x-2 px-4 py-2 rounded-lg bg-white/5 border border-border-subtle font-technical-data text-[12px] text-on-surface-variant hover:text-tertiary hover:bg-tertiary/10 transition-all duration-200">
+<span>Seaborn</span>
+</span>
+<span class="skill-chip flex items-center space-x-2 px-4 py-2 rounded-lg bg-white/5 border border-border-subtle font-technical-data text-[12px] text-on-surface-variant hover:text-tertiary hover:bg-tertiary/10 transition-all duration-200">
+<span>EDA</span>
+</span>
+</div>
+<div class="mt-8 pt-6 border-t border-border-subtle flex items-center justify-between text-micro-metadata font-micro-metadata text-text-muted">
+<span>DATA_THROUGHPUT: 4.8GB/s</span>
+<span>MODEL_FIT: 0.992</span>
+</div>
+</div>
+<!-- Machine Learning -->
+<div class="group relative bg-surface-panel backdrop-blur-2xl border border-border-subtle rounded-xl p-8 hover:border-secondary/40 transition-all duration-300">
+<div class="flex justify-between items-start mb-8">
+<div>
+<div class="font-micro-metadata text-micro-metadata text-secondary mb-1 uppercase">Layer_03</div>
+<h3 class="font-headline-lg text-headline-lg">Machine Learning</h3>
+</div>
+<span class="material-symbols-outlined text-secondary text-3xl opacity-50">neurology</span>
+</div>
+<div class="flex flex-wrap gap-3">
+<span class="skill-chip flex items-center space-x-2 px-4 py-2 rounded-lg bg-white/5 border border-border-subtle font-technical-data text-[12px] text-on-surface-variant hover:text-secondary hover:bg-secondary/10 transition-all duration-200">
+<span>Scikit-learn</span>
+</span>
+<span class="skill-chip flex items-center space-x-2 px-4 py-2 rounded-lg bg-white/5 border border-border-subtle font-technical-data text-[12px] text-on-surface-variant hover:text-secondary hover:bg-secondary/10 transition-all duration-200">
+<span>NLP</span>
+</span>
+<span class="skill-chip flex items-center space-x-2 px-4 py-2 rounded-lg bg-white/5 border border-border-subtle font-technical-data text-[12px] text-on-surface-variant hover:text-secondary hover:bg-secondary/10 transition-all duration-200">
+<span>Predictive Modeling</span>
+</span>
+<span class="skill-chip flex items-center space-x-2 px-4 py-2 rounded-lg bg-white/5 border border-border-subtle font-technical-data text-[12px] text-on-surface-variant hover:text-secondary hover:bg-secondary/10 transition-all duration-200">
+<span>Regression</span>
+</span>
+</div>
+<div class="mt-8 pt-6 border-t border-border-subtle flex items-center justify-between text-micro-metadata font-micro-metadata text-text-muted">
+<span>INFERENCE_SPEED: 12ms</span>
+<span>EPOCHS_PROCESSED: 25k</span>
+</div>
+</div>
+<!-- Tools & Platforms -->
+<div class="group relative bg-surface-panel backdrop-blur-2xl border border-border-subtle rounded-xl p-8 hover:border-accent-pink/40 transition-all duration-300">
+<div class="flex justify-between items-start mb-8">
+<div>
+<div class="font-micro-metadata text-micro-metadata text-accent-pink mb-1 uppercase">Layer_04</div>
+<h3 class="font-headline-lg text-headline-lg">Tools &amp; Platforms</h3>
+</div>
+<span class="material-symbols-outlined text-accent-pink text-3xl opacity-50">terminal</span>
+</div>
+<div class="flex flex-wrap gap-3">
+<span class="skill-chip flex items-center space-x-2 px-4 py-2 rounded-lg bg-white/5 border border-border-subtle font-technical-data text-[12px] text-on-surface-variant hover:text-accent-pink hover:bg-accent-pink/10 transition-all duration-200">
+<span>Git</span>
+</span>
+<span class="skill-chip flex items-center space-x-2 px-4 py-2 rounded-lg bg-white/5 border border-border-subtle font-technical-data text-[12px] text-on-surface-variant hover:text-accent-pink hover:bg-accent-pink/10 transition-all duration-200">
+<span>VS Code</span>
+</span>
+<span class="skill-chip flex items-center space-x-2 px-4 py-2 rounded-lg bg-white/5 border border-border-subtle font-technical-data text-[12px] text-on-surface-variant hover:text-accent-pink hover:bg-accent-pink/10 transition-all duration-200">
+<span>Google Cloud</span>
+</span>
+<span class="skill-chip flex items-center space-x-2 px-4 py-2 rounded-lg bg-white/5 border border-border-subtle font-technical-data text-[12px] text-on-surface-variant hover:text-accent-pink hover:bg-accent-pink/10 transition-all duration-200">
+<span>AWS</span>
+</span>
+<span class="skill-chip flex items-center space-x-2 px-4 py-2 rounded-lg bg-white/5 border border-border-subtle font-technical-data text-[12px] text-on-surface-variant hover:text-accent-pink hover:bg-accent-pink/10 transition-all duration-200">
+<span>Databricks</span>
+</span>
+<span class="skill-chip flex items-center space-x-2 px-4 py-2 rounded-lg bg-white/5 border border-border-subtle font-technical-data text-[12px] text-on-surface-variant hover:text-accent-pink hover:bg-accent-pink/10 transition-all duration-200">
+<span>Streamlit</span>
+</span>
+</div>
+<div class="mt-8 pt-6 border-t border-border-subtle flex items-center justify-between text-micro-metadata font-micro-metadata text-text-muted">
+<span>STACK_HEALTH: 100%</span>
+<span>CLUSTERS_ACTIVE: 04</span>
+</div>
+</div>
+</section>
+<!-- Special Focus Section -->
+<section class="mt-section-gap">
+<div class="flex items-center space-x-4 mb-8">
+<div class="h-[1px] flex-1 bg-gradient-to-r from-transparent to-border-subtle"></div>
+<h2 class="font-hud-label text-hud-label text-primary uppercase tracking-[0.4em]">Advanced_Specializations</h2>
+<div class="h-[1px] flex-1 bg-gradient-to-l from-transparent to-border-subtle"></div>
+</div>
+<div class="bg-surface-container-low border border-border-subtle rounded-xl overflow-hidden">
+<div class="grid grid-cols-1 md:grid-cols-2">
+<div class="p-8 border-r border-border-subtle relative overflow-hidden group">
+<div class="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="relative flex items-start space-x-6">
+<div class="p-4 rounded-full bg-primary/10 border border-primary/20">
+<span class="material-symbols-outlined text-primary text-3xl">rocket</span>
+</div>
+<div>
+<h4 class="font-body-lg text-body-lg text-on-surface mb-2">Space-Tech Analytics</h4>
+<p class="font-body-md text-body-md text-text-dim text-sm">Deep telemetry analysis and satellite imagery processing for aerospace applications.</p>
+<div class="mt-4 flex items-center space-x-2">
+<div class="w-2 h-2 rounded-full bg-primary shadow-[0_0_8px_rgba(189,194,255,1)]"></div>
+<span class="font-technical-data text-[10px] text-primary">CORE_SPECIALIZATION</span>
+</div>
+</div>
+</div>
+</div>
+<div class="p-8 relative overflow-hidden group">
+<div class="absolute inset-0 bg-tertiary/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="relative flex items-start space-x-6">
+<div class="p-4 rounded-full bg-tertiary/10 border border-tertiary/20">
+<span class="material-symbols-outlined text-tertiary text-3xl">shield_lock</span>
+</div>
+<div>
+<h4 class="font-body-lg text-body-lg text-on-surface mb-2">AI Security</h4>
+<p class="font-body-md text-body-md text-text-dim text-sm">Adversarial machine learning, robust model training, and biometric verification systems.</p>
+<div class="mt-4 flex items-center space-x-2">
+<div class="w-2 h-2 rounded-full bg-tertiary shadow-[0_0_8px_rgba(78,222,163,1)]"></div>
+<span class="font-technical-data text-[10px] text-tertiary">CORE_SPECIALIZATION</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Visual Ecosystem Element -->
+<section class="mt-section-gap relative h-[400px] border border-border-subtle rounded-xl bg-surface-container-lowest overflow-hidden">
+<div class="absolute inset-0 opacity-20">
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-[radial-gradient(circle_at_center,_var(--tw-gradient-from)_0%,_transparent_70%)] from-primary/30"></div>
+</div>
+<div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+<div class="font-technical-data text-micro-metadata text-primary/40 mb-8 tracking-[0.5em]">SYSTEM_VISUALIZATION_V2.0</div>
+<div class="grid grid-cols-5 gap-8 opacity-40">
+<div class="w-16 h-16 border border-border-subtle rounded flex items-center justify-center animate-pulse" style="animation-delay: 0.1s">
+<span class="material-symbols-outlined">hub</span>
+</div>
+<div class="w-16 h-16 border border-border-subtle rounded flex items-center justify-center animate-pulse" style="animation-delay: 0.3s">
+<span class="material-symbols-outlined">scatter_plot</span>
+</div>
+<div class="w-16 h-16 border border-border-subtle rounded flex items-center justify-center animate-pulse" style="animation-delay: 0.5s">
+<span class="material-symbols-outlined">bubble_chart</span>
+</div>
+<div class="w-16 h-16 border border-border-subtle rounded flex items-center justify-center animate-pulse" style="animation-delay: 0.7s">
+<span class="material-symbols-outlined">hive</span>
+</div>
+<div class="w-16 h-16 border border-border-subtle rounded flex items-center justify-center animate-pulse" style="animation-delay: 0.9s">
+<span class="material-symbols-outlined">lan</span>
+</div>
+</div>
+</div>
+<div class="absolute bottom-8 left-8">
+<div class="font-technical-data text-technical-data text-on-surface">COORDINATES: 40.7128° N, 74.0060° W</div>
+<div class="font-technical-data text-technical-data text-text-muted mt-1">SIM_STATUS: ACTIVE</div>
+</div>
+<div class="absolute bottom-8 right-8 flex space-x-2">
+<div class="w-1 h-8 bg-primary/20"></div>
+<div class="w-1 h-8 bg-primary/40"></div>
+<div class="w-1 h-8 bg-primary/60"></div>
+<div class="w-1 h-8 bg-primary"></div>
+</div>
+</section>
+</div>
+</main>
+<!-- Footer -->
+<footer class="relative w-full py-8 mt-section-gap border-t border-border-subtle bg-surface-container-low backdrop-blur-md z-10">
+<div class="flex flex-col md:flex-row justify-between items-center px-container-margin-desktop gap-4 max-w-[1440px] mx-auto">
+<div class="font-technical-data text-on-surface text-micro-metadata tracking-widest">© 2024 SAHIL_GAUND // AETHER_OS_KERNEL</div>
+<div class="flex space-x-8">
+<a class="font-micro-metadata text-micro-metadata text-text-muted hover:text-on-surface transition-all hover:tracking-[0.2em] duration-500 uppercase tracking-widest" href="#">GitHub</a>
+<a class="font-micro-metadata text-micro-metadata text-text-muted hover:text-on-surface transition-all hover:tracking-[0.2em] duration-500 uppercase tracking-widest" href="#">LinkedIn</a>
+<a class="font-micro-metadata text-micro-metadata text-text-muted hover:text-on-surface transition-all hover:tracking-[0.2em] duration-500 uppercase tracking-widest" href="#">Twitter</a>
+<a class="font-micro-metadata text-micro-metadata text-text-muted hover:text-on-surface transition-all hover:tracking-[0.2em] duration-500 uppercase tracking-widest" href="#">Kaggle</a>
+</div>
+<div class="flex items-center space-x-2 text-micro-metadata font-micro-metadata text-secondary">
+<div class="w-2 h-2 rounded-full bg-secondary animate-ping"></div>
+<span>NODE_ONLINE</span>
+</div>
+</div>
+</footer>
+<script>
+        // Micro-interaction for skill chips
+        document.querySelectorAll('.skill-chip').forEach(chip => {
+            chip.addEventListener('mouseenter', () => {
+                const colors = ['#bdc2ff', '#4edea3', '#44e2cd', '#f472b6'];
+                const randomColor = colors[Math.floor(Math.random() * colors.length)];
+                chip.style.borderColor = randomColor;
+                chip.style.color = randomColor;
+            });
+            chip.addEventListener('mouseleave', () => {
+                chip.style.borderColor = 'rgba(255, 255, 255, 0.08)';
+                chip.style.color = '#c6c5d5';
+            });
+        });
+
+        // Background movement effect
+        document.addEventListener('mousemove', (e) => {
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+            const heroGlow = document.querySelector('.absolute.-z-10');
+            if (heroGlow) {
+                heroGlow.style.transform = `translate(calc(-50% + ${x * 50}px), ${y * 50}px)`;
+            }
+        });
+    </script>
+</body></html>

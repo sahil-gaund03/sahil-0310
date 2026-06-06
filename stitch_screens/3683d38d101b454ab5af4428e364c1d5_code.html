@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Certifications | Aether.OS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary": "#4edea3",
+                        "secondary-container": "#03c6b2",
+                        "on-primary-fixed-variant": "#2f3aa3",
+                        "text-dim": "rgba(255, 255, 255, 0.6)",
+                        "surface-bright": "#39393d",
+                        "accent-blue": "#60a5fa",
+                        "secondary-fixed-dim": "#3cddc7",
+                        "on-error": "#690005",
+                        "on-secondary": "#003731",
+                        "inverse-surface": "#e5e1e7",
+                        "on-error-container": "#ffdad6",
+                        "background": "#131317",
+                        "surface-variant": "#353438",
+                        "surface-container-high": "#2a292e",
+                        "secondary-fixed": "#62fae3",
+                        "accent-rose": "#e11d48",
+                        "primary-fixed": "#e0e0ff",
+                        "tertiary-fixed": "#6ffbbe",
+                        "error": "#ffb4ab",
+                        "on-tertiary": "#003824",
+                        "error-container": "#93000a",
+                        "accent-orange": "#fb923c",
+                        "tertiary-container": "#00aa76",
+                        "secondary": "#44e2cd",
+                        "surface-panel": "rgba(10, 10, 12, 0.75)",
+                        "accent-pink": "#f472b6",
+                        "inverse-on-surface": "#313034",
+                        "on-primary-fixed": "#000767",
+                        "surface-container-lowest": "#0e0e11",
+                        "on-tertiary-container": "#003522",
+                        "on-secondary-fixed": "#00201c",
+                        "surface-container": "#201f23",
+                        "on-secondary-container": "#004d44",
+                        "outline-variant": "#454653",
+                        "outline": "#908f9e",
+                        "on-tertiary-fixed-variant": "#005236",
+                        "border-subtle": "rgba(255, 255, 255, 0.08)",
+                        "surface": "#131317",
+                        "on-surface-variant": "#c6c5d5",
+                        "on-surface": "#e5e1e7",
+                        "on-background": "#e5e1e7",
+                        "inverse-primary": "#4953bc",
+                        "text-muted": "rgba(255, 255, 255, 0.2)",
+                        "on-secondary-fixed-variant": "#005047",
+                        "on-tertiary-fixed": "#002113",
+                        "surface-dim": "#131317",
+                        "primary": "#bdc2ff",
+                        "primary-fixed-dim": "#bdc2ff",
+                        "tertiary-fixed-dim": "#4edea3",
+                        "surface-container-low": "#1b1b1f",
+                        "on-primary": "#131e8c",
+                        "primary-container": "#818cf8",
+                        "surface-container-highest": "#353438",
+                        "surface-tint": "#bdc2ff",
+                        "on-primary-container": "#101b8a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-margin-mobile": "16px",
+                        "base": "4px",
+                        "container-margin-desktop": "24px",
+                        "gutter-component": "8px",
+                        "section-gap": "40px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "hero-display": ["Inter"],
+                        "technical-data": ["JetBrains Mono"],
+                        "body-lg": ["Inter"],
+                        "hud-label": ["Inter"],
+                        "micro-metadata": ["JetBrains Mono"],
+                        "headline-lg": ["Inter"],
+                        "hero-display-mobile": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "hero-display": ["72px", {"lineHeight": "1.1", "letterSpacing": "-0.05em", "fontWeight": "600"}],
+                        "technical-data": ["10px", {"lineHeight": "1", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "500"}],
+                        "hud-label": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "micro-metadata": ["9px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "hero-display-mobile": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #131317;
+            color: #e5e1e7;
+            overflow-x: hidden;
+        }
+        .scanlines {
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 155, 0.03));
+            background-size: 100% 4px, 3px 100%;
+            pointer-events: none;
+        }
+        .vignette {
+            background: radial-gradient(circle, transparent 40%, rgba(0,0,0,0.8) 150%);
+            pointer-events: none;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: #bdc2ff;
+            box-shadow: 0 0 20px rgba(189, 194, 255, 0.15);
+            transform: translateY(-4px);
+        }
+        .shimmer-btn {
+            position: relative;
+            overflow: hidden;
+        }
+        .shimmer-btn::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            transform: rotate(45deg);
+            animation: shimmer 3s infinite;
+        }
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        .ping-glow {
+            animation: ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+        }
+        @keyframes ping {
+            75%, 100% { transform: scale(2); opacity: 0; }
+        }
+    </style>
+</head>
+<body class="font-body-md selection:bg-primary/30">
+<!-- Post-processing overlays -->
+<div class="fixed inset-0 scanlines z-[60]"></div>
+<div class="fixed inset-0 vignette z-[55]"></div>
+<!-- Top Navigation -->
+<nav class="fixed top-0 w-full z-50 border-b border-border-subtle bg-surface-panel backdrop-blur-xl shadow-[0_0_15px_rgba(189,194,255,0.1)]">
+<div class="flex justify-between items-center px-container-margin-desktop py-4 max-w-[1440px] mx-auto">
+<div class="font-hero-display-mobile text-headline-lg-mobile tracking-tighter text-primary brightness-125">Aether.OS</div>
+<div class="hidden md:flex space-x-8">
+<a class="font-hud-label text-hud-label text-on-surface-variant hover:text-on-surface transition-colors" href="#">Systems</a>
+<a class="font-hud-label text-hud-label text-on-surface-variant hover:text-on-surface transition-colors" href="#">Archive</a>
+<a class="font-hud-label text-hud-label text-on-surface-variant hover:text-on-surface transition-colors" href="#">Stack</a>
+<a class="font-hud-label text-hud-label text-on-surface-variant hover:text-on-surface transition-colors" href="#">Nodes</a>
+<a class="font-hud-label text-hud-label text-on-surface-variant hover:text-on-surface transition-colors" href="#">Neural</a>
+<a class="font-hud-label text-hud-label text-primary border-b-2 border-primary pb-1" href="#">Link</a>
+</div>
+<div class="flex items-center space-x-4">
+<button class="p-2 hover:bg-white/5 rounded-md transition-all duration-300">
+<span class="material-symbols-outlined text-on-surface-variant">terminal</span>
+</button>
+<button class="bg-primary text-on-primary px-6 py-2 rounded-full font-hud-label text-hud-label shimmer-btn active:scale-95 duration-100 uppercase tracking-wider">Execute_Resume</button>
+</div>
+</div>
+</nav>
+<!-- Side Navigation (Web) -->
+<aside class="fixed left-0 top-0 h-full w-64 z-40 hidden lg:flex flex-col border-r border-border-subtle bg-surface-container-lowest backdrop-blur-2xl p-gutter-component space-y-4 pt-24">
+<div class="px-4 mb-8">
+<div class="font-technical-data text-headline-lg text-primary">GAUND_S</div>
+<div class="font-technical-data text-technical-data text-text-dim mt-1">AI/ML_CORE_v2.0</div>
+</div>
+<div class="flex-1 space-y-1">
+<a class="flex items-center space-x-3 px-4 py-3 font-technical-data text-technical-data text-text-dim hover:text-on-surface hover:translate-x-1 duration-200 hover:bg-surface-variant/30 rounded-lg" href="#">
+<span class="material-symbols-outlined text-sm">data_object</span>
+<span>Core_System</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 font-technical-data text-technical-data text-text-dim hover:text-on-surface hover:translate-x-1 duration-200 hover:bg-surface-variant/30 rounded-lg" href="#">
+<span class="material-symbols-outlined text-sm">rocket_launch</span>
+<span>Project_Vault</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 font-technical-data text-technical-data bg-primary-container/20 text-primary border-r-2 border-primary translate-x-1" href="#">
+<span class="material-symbols-outlined text-sm">verified</span>
+<span>Credential_Link</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 font-technical-data text-technical-data text-text-dim hover:text-on-surface hover:translate-x-1 duration-200 hover:bg-surface-variant/30 rounded-lg" href="#">
+<span class="material-symbols-outlined text-sm">terminal</span>
+<span>Git_Command</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 font-technical-data text-technical-data text-text-dim hover:text-on-surface hover:translate-x-1 duration-200 hover:bg-surface-variant/30 rounded-lg" href="#">
+<span class="material-symbols-outlined text-sm">timeline</span>
+<span>Milestones</span>
+</a>
+</div>
+<div class="pt-4 border-t border-border-subtle space-y-1">
+<a class="flex items-center space-x-3 px-4 py-3 font-technical-data text-technical-data text-text-dim hover:text-on-surface rounded-lg" href="#">
+<span class="material-symbols-outlined text-sm">settings</span>
+<span>Settings</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 font-technical-data text-technical-data text-text-dim hover:text-on-surface rounded-lg" href="#">
+<span class="material-symbols-outlined text-sm">power_settings_new</span>
+<span>Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="lg:pl-64 pt-24 min-h-screen px-container-margin-mobile md:px-container-margin-desktop pb-section-gap max-w-[1440px] mx-auto">
+<!-- Hero Section -->
+<section class="mb-section-gap relative">
+<div class="absolute -top-20 -left-20 w-96 h-96 bg-primary/10 rounded-full blur-[100px] pointer-events-none"></div>
+<div class="relative z-10">
+<div class="flex items-center space-x-2 mb-4">
+<span class="h-[1px] w-12 bg-primary"></span>
+<span class="font-micro-metadata text-micro-metadata text-primary uppercase tracking-widest">System Archive / Credentials</span>
+</div>
+<h1 class="font-hero-display text-headline-lg md:text-hero-display text-on-surface mb-4">Certification Archive</h1>
+<p class="font-body-lg text-body-lg text-text-dim max-w-2xl">
+                    A cryptographic ledger of professional validations, technical competencies, and immersive learning trajectories within the AI/ML ecosystem.
+                </p>
+</div>
+</section>
+<!-- HUD Filter Interface -->
+<section class="mb-12">
+<div class="flex flex-wrap items-center gap-2 p-2 glass-card rounded-xl">
+<button class="px-6 py-2 font-hud-label text-hud-label rounded-lg bg-primary text-on-primary shadow-lg shadow-primary/20 transition-all">All_Units</button>
+<button class="px-6 py-2 font-hud-label text-hud-label rounded-lg text-on-surface-variant hover:bg-white/5 transition-all">IBM_Neural</button>
+<button class="px-6 py-2 font-hud-label text-hud-label rounded-lg text-on-surface-variant hover:bg-white/5 transition-all">GCP_Cloud</button>
+<button class="px-6 py-2 font-hud-label text-hud-label rounded-lg text-on-surface-variant hover:bg-white/5 transition-all">AWS_Core</button>
+<button class="px-6 py-2 font-hud-label text-hud-label rounded-lg text-on-surface-variant hover:bg-white/5 transition-all">Virtual_Internships</button>
+<div class="flex-1"></div>
+<div class="flex items-center space-x-3 px-4 border-l border-border-subtle h-8">
+<span class="material-symbols-outlined text-primary text-lg">search</span>
+<input class="bg-transparent border-none focus:ring-0 font-technical-data text-technical-data text-on-surface placeholder:text-text-muted w-32 md:w-48" placeholder="Search_Archive..." type="text"/>
+</div>
+</div>
+</section>
+<!-- Certificate Grid -->
+<section class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+<!-- Card: IBM Python -->
+<div class="glass-card rounded-xl p-6 group flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start mb-6">
+<div class="w-12 h-12 bg-white/10 rounded-lg flex items-center justify-center border border-white/10 group-hover:border-primary/50 transition-colors">
+<span class="material-symbols-outlined text-primary" data-weight="fill">terminal</span>
+</div>
+<div class="text-right">
+<div class="font-micro-metadata text-micro-metadata text-text-muted uppercase">Verification_ID</div>
+<div class="font-technical-data text-technical-data text-on-surface">IBM-PY-77421</div>
+</div>
+</div>
+<h3 class="font-headline-lg text-on-surface group-hover:text-primary transition-colors mb-2">Python for Data Science</h3>
+<div class="flex items-center space-x-2 mb-4">
+<span class="w-2 h-2 rounded-full bg-tertiary relative">
+<span class="absolute inset-0 rounded-full bg-tertiary ping-glow"></span>
+</span>
+<span class="font-technical-data text-technical-data text-tertiary uppercase">Issuer: IBM Neural Systems</span>
+</div>
+<p class="font-body-md text-body-md text-text-dim mb-6 line-clamp-2">Mastery of cryptographic data manipulation, statistical modeling, and algorithmic foundations using the Python core.</p>
+</div>
+<div class="flex items-center justify-between border-t border-border-subtle pt-6">
+<span class="font-micro-metadata text-micro-metadata text-text-muted">ISSUED: 2024.05.12</span>
+<a class="flex items-center space-x-2 font-hud-label text-hud-label text-primary hover:underline group/link" href="#">
+<span>View_Credential</span>
+<span class="material-symbols-outlined text-sm group-hover/link:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Card: Google Cloud -->
+<div class="glass-card rounded-xl p-6 group flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start mb-6">
+<div class="w-12 h-12 bg-white/10 rounded-lg flex items-center justify-center border border-white/10 group-hover:border-accent-blue/50 transition-colors">
+<span class="material-symbols-outlined text-accent-blue" data-weight="fill">cloud_done</span>
+</div>
+<div class="text-right">
+<div class="font-micro-metadata text-micro-metadata text-text-muted uppercase">Cloud_Sync</div>
+<div class="font-technical-data text-technical-data text-on-surface">GCP-GENAI-109</div>
+</div>
+</div>
+<h3 class="font-headline-lg text-on-surface group-hover:text-accent-blue transition-colors mb-2">Generative AI Fundamentals</h3>
+<div class="flex items-center space-x-2 mb-4">
+<span class="w-2 h-2 rounded-full bg-accent-blue relative">
+<span class="absolute inset-0 rounded-full bg-accent-blue ping-glow"></span>
+</span>
+<span class="font-technical-data text-technical-data text-accent-blue uppercase">Issuer: Google Cloud</span>
+</div>
+<p class="font-body-md text-body-md text-text-dim mb-6 line-clamp-2">Implementation protocols for Large Language Models and Diffusion architecture within enterprise cloud environments.</p>
+</div>
+<div class="flex items-center justify-between border-t border-border-subtle pt-6">
+<span class="font-micro-metadata text-micro-metadata text-text-muted">ISSUED: 2023.11.20</span>
+<a class="flex items-center space-x-2 font-hud-label text-hud-label text-accent-blue hover:underline group/link" href="#">
+<span>View_Credential</span>
+<span class="material-symbols-outlined text-sm group-hover/link:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Card: AWS ML -->
+<div class="glass-card rounded-xl p-6 group flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start mb-6">
+<div class="w-12 h-12 bg-white/10 rounded-lg flex items-center justify-center border border-white/10 group-hover:border-accent-orange/50 transition-colors">
+<span class="material-symbols-outlined text-accent-orange" data-weight="fill">psychology</span>
+</div>
+<div class="text-right">
+<div class="font-micro-metadata text-micro-metadata text-text-muted uppercase">Neural_Link</div>
+<div class="font-technical-data text-technical-data text-on-surface">AWS-ML-CORE</div>
+</div>
+</div>
+<h3 class="font-headline-lg text-on-surface group-hover:text-accent-orange transition-colors mb-2">Machine Learning Basics</h3>
+<div class="flex items-center space-x-2 mb-4">
+<span class="w-2 h-2 rounded-full bg-accent-orange relative">
+<span class="absolute inset-0 rounded-full bg-accent-orange ping-glow"></span>
+</span>
+<span class="font-technical-data text-technical-data text-accent-orange uppercase">Issuer: Amazon Web Services</span>
+</div>
+<p class="font-body-md text-body-md text-text-dim mb-6 line-clamp-2">Exploration of SageMaker deployment cycles and predictive analytics frameworks for high-scale computing.</p>
+</div>
+<div class="flex items-center justify-between border-t border-border-subtle pt-6">
+<span class="font-micro-metadata text-micro-metadata text-text-muted">ISSUED: 2023.08.05</span>
+<a class="flex items-center space-x-2 font-hud-label text-hud-label text-accent-orange hover:underline group/link" href="#">
+<span>View_Credential</span>
+<span class="material-symbols-outlined text-sm group-hover/link:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Card: Deloitte Virtual -->
+<div class="glass-card rounded-xl p-6 group flex flex-col justify-between border-l-4 border-l-tertiary">
+<div>
+<div class="flex justify-between items-start mb-6">
+<div class="w-12 h-12 bg-white/10 rounded-lg flex items-center justify-center border border-white/10 group-hover:border-tertiary/50 transition-colors">
+<img alt="Deloitte" class="w-8 h-8 rounded-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuALxDsDCKA6NnqjTWeZWXlvz653MGNprbSFcHPEFJw8mBKybvXEase4c-4ltGNnVbZDASdRcIoLp1N1T_cu9NEjt0UjoIcdbEaLUEZ9-NgS_hAmif1dqSXlV7I6S0-HljdaFQQ_xO6mPlG_g7AJApKkJvkyjznXrVsWprk4ZTv-8CpabWpshZ1lWm3eq55DFLEnW7aTapVmrzswqwvu3hpuBIyIqornhnnq_Ni5BF1H9qJjaTFZ-VUv725sECRjA4-wA2qbdZ923m73"/>
+</div>
+<div class="text-right">
+<div class="font-micro-metadata text-micro-metadata text-text-muted uppercase">Internship_Sim</div>
+<div class="font-technical-data text-technical-data text-on-surface">FORAGE-DLO-22</div>
+</div>
+</div>
+<h3 class="font-headline-lg text-on-surface group-hover:text-tertiary transition-colors mb-2">Technology Consulting</h3>
+<div class="flex items-center space-x-2 mb-4">
+<span class="w-2 h-2 rounded-full bg-tertiary relative"></span>
+<span class="font-technical-data text-technical-data text-tertiary uppercase">Issuer: Deloitte x Forage</span>
+</div>
+<p class="font-body-md text-body-md text-text-dim mb-6">Applied technical strategy and digital transformation simulation within global infrastructure contexts.</p>
+</div>
+<div class="flex items-center justify-between border-t border-border-subtle pt-6">
+<span class="font-micro-metadata text-micro-metadata text-text-muted">COMPLETED: 2024.02.15</span>
+<a class="flex items-center space-x-2 font-hud-label text-hud-label text-tertiary hover:underline group/link" href="#">
+<span>Sim_Data_View</span>
+<span class="material-symbols-outlined text-sm">open_in_new</span>
+</a>
+</div>
+</div>
+<!-- Card: TATA Virtual -->
+<div class="glass-card rounded-xl p-6 group flex flex-col justify-between border-l-4 border-l-accent-blue">
+<div>
+<div class="flex justify-between items-start mb-6">
+<div class="w-12 h-12 bg-white/10 rounded-lg flex items-center justify-center border border-white/10 group-hover:border-accent-blue/50 transition-colors">
+<img alt="TATA" class="w-8 h-8 rounded-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDl_YU-ruXa0FWvUthf6f8xvul9kdP3e4fvuNWpMqaXdYyXIrYpTNZFP7dL_awsyCdVS8xvRvhko-rqHmueN0sLnDbRtdsxX0pevKyFYd0jM7-9JiMxptALO0kqRXN86tW1xILYNWQFkqwynjjqqoxZi9DYCeb4u3OOiapSPGw-4fBW2Ok8AJ6wwqLEDxbQs_p92ckzqgf0ppGOz8yaD56fLOiGjTf5iXaJ6KJXOG61e8h5WzEryu7qVmJSQEIwUHoqSlSFIF8jlSCS"/>
+</div>
+<div class="text-right">
+<div class="font-micro-metadata text-micro-metadata text-text-muted uppercase">Data_Sim</div>
+<div class="font-technical-data text-technical-data text-on-surface">FORAGE-TTA-23</div>
+</div>
+</div>
+<h3 class="font-headline-lg text-on-surface group-hover:text-accent-blue transition-colors mb-2">Data Visualization</h3>
+<div class="flex items-center space-x-2 mb-4">
+<span class="w-2 h-2 rounded-full bg-accent-blue relative"></span>
+<span class="font-technical-data text-technical-data text-accent-blue uppercase">Issuer: TATA Group</span>
+</div>
+<p class="font-body-md text-body-md text-text-dim mb-6">Translation of complex data streams into actionable executive visual intelligence using modern dashboarding.</p>
+</div>
+<div class="flex items-center justify-between border-t border-border-subtle pt-6">
+<span class="font-micro-metadata text-micro-metadata text-text-muted">COMPLETED: 2023.12.10</span>
+<a class="flex items-center space-x-2 font-hud-label text-hud-label text-accent-blue hover:underline group/link" href="#">
+<span>Sim_Data_View</span>
+<span class="material-symbols-outlined text-sm">open_in_new</span>
+</a>
+</div>
+</div>
+<!-- Card: Commonwealth Virtual -->
+<div class="glass-card rounded-xl p-6 group flex flex-col justify-between border-l-4 border-l-accent-rose">
+<div>
+<div class="flex justify-between items-start mb-6">
+<div class="w-12 h-12 bg-white/10 rounded-lg flex items-center justify-center border border-white/10 group-hover:border-accent-rose/50 transition-colors">
+<img alt="CommBank" class="w-8 h-8 rounded-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBh6GHKkZ8g2GvZG9LS3gn7b2a2iVbsKL8Gbk275gDgb_xWIOBl76XUhmY8hvzFIMxod9Yp48ZXM5gV-dNdi30itYYJFKjX3lzqctAlUBxTrspT21A0d_R20NP_ZNhFbyzaU09HX3GYB7dXAG4vca40Cpml6P9kA6HnBz4ut1kSiU8DgiIIIjN3AmSp_KvsOcOWde2GDWy8_A1JUWDLxZZWyp1V3YqcBZp_lCOi-Gqgv0tObjeoMv3g2FEmOImpXGBHIWnobZay6We_"/>
+</div>
+<div class="text-right">
+<div class="font-micro-metadata text-micro-metadata text-text-muted uppercase">Fin_Tech</div>
+<div class="font-technical-data text-technical-data text-on-surface">FORAGE-CBA-24</div>
+</div>
+</div>
+<h3 class="font-headline-lg text-on-surface group-hover:text-accent-rose transition-colors mb-2">Software Engineering</h3>
+<div class="flex items-center space-x-2 mb-4">
+<span class="w-2 h-2 rounded-full bg-accent-rose relative"></span>
+<span class="font-technical-data text-technical-data text-accent-rose uppercase">Issuer: CommBank</span>
+</div>
+<p class="font-body-md text-body-md text-text-dim mb-6">Development of secure, high-concurrency banking modules and technical documentation for financial systems.</p>
+</div>
+<div class="flex items-center justify-between border-t border-border-subtle pt-6">
+<span class="font-micro-metadata text-micro-metadata text-text-muted">COMPLETED: 2024.04.22</span>
+<a class="flex items-center space-x-2 font-hud-label text-hud-label text-accent-rose hover:underline group/link" href="#">
+<span>Sim_Data_View</span>
+<span class="material-symbols-outlined text-sm">open_in_new</span>
+</a>
+</div>
+</div>
+</section>
+<!-- CTA Placeholder -->
+<section class="mt-section-gap">
+<div class="glass-card rounded-3xl p-12 overflow-hidden relative text-center">
+<div class="absolute inset-0 opacity-10" data-alt="A macro shot of a motherboard with glowing blue and teal electrical pathways. The lighting is low-key, emphasizing the luminescent circuits that resemble a futuristic city from above. The aesthetic is sharp and technical.">
+<div class="w-full h-full bg-[url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&amp;fit=crop&amp;q=80&amp;w=1440')] bg-cover bg-center"></div>
+</div>
+<div class="relative z-10">
+<h2 class="font-headline-lg text-on-surface mb-4">Verify My Technical Matrix</h2>
+<p class="font-body-md text-body-md text-text-dim mb-8 max-w-xl mx-auto">Request a full technical audit or encrypted credentials list for recruitment and collaboration purposes.</p>
+<button class="bg-gradient-to-r from-accent-orange to-accent-rose text-white px-10 py-4 rounded-full font-hud-label text-hud-label shimmer-btn uppercase tracking-[0.2em] shadow-xl shadow-accent-rose/20">Init_Neural_Sync</button>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="relative w-full py-8 mt-section-gap border-t border-border-subtle bg-surface-container-low backdrop-blur-md">
+<div class="flex flex-col md:flex-row justify-between items-center px-container-margin-desktop gap-4 max-w-[1440px] mx-auto">
+<div class="font-technical-data text-on-surface uppercase tracking-widest text-micro-metadata">© 2024 SAHIL_GAUND // AETHER_OS_KERNEL</div>
+<div class="flex space-x-8">
+<a class="font-micro-metadata text-micro-metadata uppercase tracking-widest text-text-muted hover:text-on-surface hover:tracking-[0.2em] duration-500" href="#">GitHub</a>
+<a class="font-micro-metadata text-micro-metadata uppercase tracking-widest text-text-muted hover:text-on-surface hover:tracking-[0.2em] duration-500" href="#">LinkedIn</a>
+<a class="font-micro-metadata text-micro-metadata uppercase tracking-widest text-text-muted hover:text-on-surface hover:tracking-[0.2em] duration-500" href="#">Twitter</a>
+<a class="font-micro-metadata text-micro-metadata uppercase tracking-widest text-text-muted hover:text-on-surface hover:tracking-[0.2em] duration-500" href="#">Kaggle</a>
+</div>
+<div class="flex items-center space-x-2">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span class="font-technical-data text-technical-data text-tertiary">SYSTEM_STABLE_v2.0.4</span>
+</div>
+</div>
+</footer>
+<!-- Interactive Layer -->
+<script>
+        // Micro-interaction for filter tabs
+        const filterButtons = document.querySelectorAll('button.font-hud-label');
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterButtons.forEach(b => {
+                    b.classList.remove('bg-primary', 'text-on-primary', 'shadow-lg', 'shadow-primary/20');
+                    b.classList.add('text-on-surface-variant', 'hover:bg-white/5');
+                });
+                btn.classList.add('bg-primary', 'text-on-primary', 'shadow-lg', 'shadow-primary/20');
+                btn.classList.remove('text-on-surface-variant', 'hover:bg-white/5');
+            });
+        });
+
+        // Background subtle movement
+        document.addEventListener('mousemove', (e) => {
+            const moveX = (e.clientX - window.innerWidth / 2) * 0.01;
+            const moveY = (e.clientY - window.innerHeight / 2) * 0.01;
+            document.querySelector('.vignette').style.transform = `translate(${moveX}px, ${moveY}px)`;
+        });
+    </script>
+</body></html>

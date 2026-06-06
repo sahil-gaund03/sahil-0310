@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Aether.OS // GitHub Command Center</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary": "#4edea3",
+                    "secondary-container": "#03c6b2",
+                    "on-primary-fixed-variant": "#2f3aa3",
+                    "text-dim": "rgba(255, 255, 255, 0.6)",
+                    "surface-bright": "#39393d",
+                    "accent-blue": "#60a5fa",
+                    "secondary-fixed-dim": "#3cddc7",
+                    "on-error": "#690005",
+                    "on-secondary": "#003731",
+                    "inverse-surface": "#e5e1e7",
+                    "on-error-container": "#ffdad6",
+                    "background": "#131317",
+                    "surface-variant": "#353438",
+                    "surface-container-high": "#2a292e",
+                    "secondary-fixed": "#62fae3",
+                    "accent-rose": "#e11d48",
+                    "primary-fixed": "#e0e0ff",
+                    "tertiary-fixed": "#6ffbbe",
+                    "error": "#ffb4ab",
+                    "on-tertiary": "#003824",
+                    "error-container": "#93000a",
+                    "accent-orange": "#fb923c",
+                    "tertiary-container": "#00aa76",
+                    "secondary": "#44e2cd",
+                    "surface-panel": "rgba(10, 10, 12, 0.75)",
+                    "accent-pink": "#f472b6",
+                    "inverse-on-surface": "#313034",
+                    "on-primary-fixed": "#000767",
+                    "surface-container-lowest": "#0e0e11",
+                    "on-tertiary-container": "#003522",
+                    "on-secondary-fixed": "#00201c",
+                    "surface-container": "#201f23",
+                    "on-secondary-container": "#004d44",
+                    "outline-variant": "#454653",
+                    "outline": "#908f9e",
+                    "on-tertiary-fixed-variant": "#005236",
+                    "border-subtle": "rgba(255, 255, 255, 0.08)",
+                    "surface": "#131317",
+                    "on-surface-variant": "#c6c5d5",
+                    "on-surface": "#e5e1e7",
+                    "on-background": "#e5e1e7",
+                    "inverse-primary": "#4953bc",
+                    "text-muted": "rgba(255, 255, 255, 0.2)",
+                    "on-secondary-fixed-variant": "#005047",
+                    "on-tertiary-fixed": "#002113",
+                    "surface-dim": "#131317",
+                    "primary": "#bdc2ff",
+                    "primary-fixed-dim": "#bdc2ff",
+                    "tertiary-fixed-dim": "#4edea3",
+                    "surface-container-low": "#1b1b1f",
+                    "on-primary": "#131e8c",
+                    "primary-container": "#818cf8",
+                    "surface-container-highest": "#353438",
+                    "surface-tint": "#bdc2ff",
+                    "on-primary-container": "#101b8a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container-margin-mobile": "16px",
+                    "base": "4px",
+                    "container-margin-desktop": "24px",
+                    "gutter-component": "8px",
+                    "section-gap": "40px"
+            },
+            "fontFamily": {
+                    "body-md": ["Inter"],
+                    "hero-display": ["Inter"],
+                    "technical-data": ["JetBrains Mono"],
+                    "body-lg": ["Inter"],
+                    "hud-label": ["Inter"],
+                    "micro-metadata": ["JetBrains Mono"],
+                    "headline-lg": ["Inter"],
+                    "hero-display-mobile": ["Inter"]
+            },
+            "fontSize": {
+                    "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "hero-display": ["72px", {"lineHeight": "1.1", "letterSpacing": "-0.05em", "fontWeight": "600"}],
+                    "technical-data": ["10px", {"lineHeight": "1", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "500"}],
+                    "hud-label": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "micro-metadata": ["9px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                    "hero-display-mobile": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #131317;
+            color: #e5e1e7;
+            overflow-x: hidden;
+        }
+
+        .scanlines {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to bottom, transparent 50%, rgba(0,0,0,0.1) 51%);
+            background-size: 100% 4px;
+            z-index: 100;
+            pointer-events: none;
+            mix-blend-mode: overlay;
+            opacity: 0.03;
+        }
+
+        .vignette {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle, transparent 40%, rgba(0,0,0,0.8) 100%);
+            z-index: 99;
+            pointer-events: none;
+        }
+
+        .grid-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: 
+                linear-gradient(rgba(78, 222, 163, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(78, 222, 163, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: -1;
+        }
+
+        .shimmer-btn {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .shimmer-btn::after {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%; width: 200%; height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            transform: rotate(45deg);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) rotate(45deg); }
+        }
+
+        .glow-tertiary {
+            box-shadow: 0 0 15px rgba(78, 222, 163, 0.15);
+        }
+
+        .ping-active {
+            position: relative;
+        }
+        .ping-active::after {
+            content: '';
+            position: absolute;
+            width: 100%; height: 100%;
+            border-radius: 50%;
+            background: #4edea3;
+            animation: ping 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
+            opacity: 0;
+            top: 0; left: 0;
+        }
+
+        @keyframes ping {
+            75%, 100% { transform: scale(2.5); opacity: 0; }
+            0% { opacity: 0.5; }
+        }
+
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(78, 222, 163, 0.2); border-radius: 2px; }
+    </style>
+</head>
+<body class="font-body-md antialiased">
+<div class="scanlines"></div>
+<div class="vignette"></div>
+<div class="grid-bg"></div>
+<!-- TopNavBar Shell -->
+<nav class="fixed top-0 w-full z-50 border-b border-border-subtle bg-surface-panel backdrop-blur-xl shadow-[0_0_15px_rgba(189,194,255,0.1)]">
+<div class="flex justify-between items-center px-container-margin-desktop py-4 max-w-[1440px] mx-auto">
+<div class="font-hero-display-mobile text-headline-lg-mobile tracking-tighter text-primary brightness-125">
+                Aether.OS
+            </div>
+<div class="hidden md:flex items-center space-x-8 font-hud-label text-hud-label">
+<a class="text-on-surface-variant hover:text-on-surface transition-colors" href="#">Systems</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors" href="#">Archive</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors" href="#">Stack</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors" href="#">Nodes</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors" href="#">Neural</a>
+<a class="text-primary border-b-2 border-primary pb-1" href="#">Link</a>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex gap-2">
+<button class="p-2 rounded-md hover:bg-white/5 transition-all duration-300">
+<span class="material-symbols-outlined text-on-surface-variant">terminal</span>
+</button>
+<button class="p-2 rounded-md hover:bg-white/5 transition-all duration-300">
+<span class="material-symbols-outlined text-on-surface-variant">settings_input_component</span>
+</button>
+</div>
+<button class="px-4 py-2 rounded-full border border-primary/20 bg-primary/10 text-primary font-hud-label hover:bg-primary/20 transition-all active:scale-95 duration-100">
+                    Execute_Resume
+                </button>
+</div>
+</div>
+</nav>
+<!-- SideNavBar Shell -->
+<aside class="fixed left-0 top-0 h-full w-64 z-40 hidden lg:flex flex-col border-r border-border-subtle bg-surface-container-lowest backdrop-blur-2xl p-gutter-component space-y-4">
+<div class="pt-20 px-4">
+<div class="flex items-center gap-3 mb-8">
+<div class="w-10 h-10 rounded-lg bg-surface-variant flex items-center justify-center border border-border-subtle overflow-hidden">
+<img alt="Sahil Gaund" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzro4OblKaR1ZbR1UI6pm9FKBgtANg-xrGugkbsHz9698qZGKwDswdz1MU7i3P5b4maaIB274jUZNv2o8-PuwNwWmOANhiQ1o2bzeZ6mWwuKSdTC2rnVMZDootm-Eiew8y9JaMPZBxzwJblRZAGawvnGBGMHnVgegiWUgWeZ1YCmnAfs8BOINlQ68Xco8oOl31wM9n607kHsSZCQloQF1yE4RjsaOP3_ZBHjdLysBzQCQupgyMfwNfeVMpgbsT66KJ3fycVbSjQ6EA"/>
+</div>
+<div>
+<div class="font-technical-data text-primary">GAUND_S</div>
+<div class="font-micro-metadata text-text-dim">AI/ML_CORE_v2.0</div>
+</div>
+</div>
+<div class="space-y-1">
+<a class="flex items-center gap-3 p-3 rounded-lg font-technical-data text-text-dim hover:text-on-surface hover:bg-surface-variant/30 transition-all hover:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined">data_object</span> Core_System
+                </a>
+<a class="flex items-center gap-3 p-3 rounded-lg font-technical-data text-text-dim hover:text-on-surface hover:bg-surface-variant/30 transition-all hover:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined">rocket_launch</span> Project_Vault
+                </a>
+<a class="flex items-center gap-3 p-3 rounded-lg font-technical-data text-text-dim hover:text-on-surface hover:bg-surface-variant/30 transition-all hover:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined">memory</span> Tech_Stack
+                </a>
+<a class="flex items-center gap-3 p-3 rounded-lg font-technical-data text-text-dim hover:text-on-surface hover:bg-surface-variant/30 transition-all hover:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined">verified</span> Credential_Link
+                </a>
+<a class="flex items-center gap-3 p-3 rounded-lg font-technical-data bg-primary-container/20 text-primary border-r-2 border-primary transition-all hover:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined">terminal</span> Git_Command
+                </a>
+<a class="flex items-center gap-3 p-3 rounded-lg font-technical-data text-text-dim hover:text-on-surface hover:bg-surface-variant/30 transition-all hover:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined">contact_mail</span> Comms_Link
+                </a>
+</div>
+</div>
+<div class="mt-auto pb-4 px-4 space-y-1">
+<button class="w-full py-3 mb-4 rounded-full bg-gradient-to-r from-tertiary to-secondary-container text-on-surface font-hud-label shimmer-btn shadow-lg shadow-tertiary/20">
+                Neural_Sync
+            </button>
+<a class="flex items-center gap-3 p-3 rounded-lg font-technical-data text-text-dim hover:text-on-surface" href="#">
+<span class="material-symbols-outlined">settings</span> Settings
+            </a>
+<a class="flex items-center gap-3 p-3 rounded-lg font-technical-data text-text-dim hover:text-on-surface" href="#">
+<span class="material-symbols-outlined">power_settings_new</span> Logout
+            </a>
+</div>
+</aside>
+<main class="lg:ml-64 pt-24 px-container-margin-mobile md:px-container-margin-desktop max-w-[1440px] mx-auto pb-24">
+<!-- Hero Section -->
+<section class="mb-section-gap relative">
+<div class="absolute -top-20 -right-20 w-96 h-96 bg-tertiary/10 rounded-full blur-[120px] pointer-events-none"></div>
+<div class="border border-border-subtle bg-surface-container-lowest/40 backdrop-blur-2xl p-8 md:p-12 rounded-xl relative overflow-hidden">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+<div>
+<div class="font-micro-metadata text-tertiary mb-2 uppercase tracking-[0.3em]">System Interface // Git_Protocol</div>
+<h1 class="font-hero-display text-headline-lg md:text-hero-display mb-4 text-white">GitHub Command Center</h1>
+<p class="font-body-lg text-text-dim max-w-2xl mb-6">
+                            Deep-link synchronization with Aether-OS core repositories. Analyzing architectural patterns and AI integration across decentralized nodes.
+                        </p>
+<a class="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-tertiary/40 bg-tertiary/10 text-tertiary font-hud-label hover:bg-tertiary hover:text-on-tertiary transition-all duration-300 glow-tertiary" href="https://github.com/sahil-gaund03" target="_blank">
+<span class="material-symbols-outlined">link</span>
+                            SYNC_REPOSITORY: sahil-gaund03
+                        </a>
+</div>
+<div class="hidden md:block">
+<div class="p-6 border border-border-subtle bg-white/5 rounded-xl backdrop-blur-md">
+<div class="font-technical-data text-on-surface mb-4 border-b border-border-subtle pb-2">SESSION_METADATA</div>
+<div class="space-y-2 font-micro-metadata text-text-dim">
+<div class="flex justify-between gap-8"><span>IP_ENCRYPTION</span> <span class="text-tertiary">AES-256</span></div>
+<div class="flex justify-between gap-8"><span>NODE_STATUS</span> <span class="text-tertiary">STABLE</span></div>
+<div class="flex justify-between gap-8"><span>LATENCY</span> <span class="text-tertiary">14ms</span></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Stats Section -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-section-gap">
+<div class="group border border-border-subtle bg-surface-panel backdrop-blur-xl p-6 rounded-xl hover:translate-y-[-4px] transition-all duration-300">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-tertiary/10 rounded-lg">
+<span class="material-symbols-outlined text-tertiary">terminal</span>
+</div>
+<div class="font-micro-metadata text-text-muted">01 // CODE_BASE</div>
+</div>
+<div class="text-headline-lg font-hero-display text-white mb-1">20+ Projects</div>
+<div class="font-hud-label text-text-dim">Active Repositories Hosted</div>
+</div>
+<div class="group border border-border-subtle bg-surface-panel backdrop-blur-xl p-6 rounded-xl hover:translate-y-[-4px] transition-all duration-300">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-accent-blue/10 rounded-lg">
+<span class="material-symbols-outlined text-accent-blue">neurology</span>
+</div>
+<div class="font-micro-metadata text-text-muted">02 // NEURAL_NET</div>
+</div>
+<div class="text-headline-lg font-hero-display text-white mb-1">AI/ML Systems</div>
+<div class="font-hud-label text-text-dim">Neural Architecture Models</div>
+</div>
+<div class="group border border-border-subtle bg-surface-panel backdrop-blur-xl p-6 rounded-xl hover:translate-y-[-4px] transition-all duration-300">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-accent-orange/10 rounded-lg">
+<span class="material-symbols-outlined text-accent-orange">rocket_launch</span>
+</div>
+<div class="font-micro-metadata text-text-muted">03 // ORBITAL</div>
+</div>
+<div class="text-headline-lg font-hero-display text-white mb-1">Space-Tech</div>
+<div class="font-hud-label text-text-dim">Orbital Dynamics Experiments</div>
+</div>
+</section>
+<!-- Repo Categories: Horizontal Scroll / Bento -->
+<section class="mb-section-gap">
+<div class="flex items-center gap-4 mb-8">
+<h2 class="font-headline-lg text-white">System_Classification</h2>
+<div class="h-px flex-grow bg-border-subtle"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+<div class="p-4 border border-border-subtle bg-surface-container-low rounded-lg hover:bg-tertiary/5 transition-colors cursor-pointer group">
+<div class="font-technical-data text-tertiary group-hover:tracking-widest transition-all">MACHINE_LEARNING</div>
+</div>
+<div class="p-4 border border-border-subtle bg-surface-container-low rounded-lg hover:bg-accent-blue/5 transition-colors cursor-pointer group">
+<div class="font-technical-data text-accent-blue group-hover:tracking-widest transition-all">DATA_ANALYTICS</div>
+</div>
+<div class="p-4 border border-border-subtle bg-surface-container-low rounded-lg hover:bg-accent-orange/5 transition-colors cursor-pointer group">
+<div class="font-technical-data text-accent-orange group-hover:tracking-widest transition-all">SPACE_TECH</div>
+</div>
+<div class="p-4 border border-border-subtle bg-surface-container-low rounded-lg hover:bg-accent-rose/5 transition-colors cursor-pointer group">
+<div class="font-technical-data text-accent-rose group-hover:tracking-widest transition-all">NLP_SECURITY</div>
+</div>
+</div>
+</section>
+<!-- Featured Repos -->
+<section>
+<div class="flex items-center justify-between mb-8">
+<h2 class="font-headline-lg text-white">Priority_Repos</h2>
+<div class="font-micro-metadata text-text-muted">VIEW_ALL_RECORDS [CMD+L]</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Repo 1 -->
+<div class="relative group border border-border-subtle bg-surface-panel backdrop-blur-xl rounded-xl overflow-hidden">
+<div class="h-40 w-full bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-60" data-alt="A high-tech digital visualization of a cosmic nebula in deep space with glowing stars and intricate planetary systems. The aesthetic is futuristic and scientific, using deep blues, teals, and intense points of white light to represent stars. The atmosphere is cinematic and high-fidelity, reflecting a sophisticated AI-driven astronomical analysis interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWpuQ6w2g8-60Uy-yiC7jK0Md51neKnlrwMPaNYx9AEMv19NoJNHJFuQ8nWZQ7cvYSBXxN3lLvZmcelZ-1TeSLCOgCPpH5NucXY4GKBETL8UR4lEqj6WtHfEQ7sSkUeocg_THuLMMJV1zSfJ8R-eT0j8YHPg17yLtlNT35M23knkiaL82Vwlngu5NLPDZoiqBrAIHDlMKnzbq0Su5e3ix0zEEUgPRRAUAlpXZghLUrKPA3FwKVvSp1qiGo9AOyyGRhdzq8GFwrpkHQ"/>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-center mb-4">
+<span class="font-micro-metadata px-2 py-1 bg-tertiary/10 text-tertiary rounded border border-tertiary/20">v3.4_STABLE</span>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-text-muted text-[18px]">star</span>
+<span class="material-symbols-outlined text-text-muted text-[18px]">fork_right</span>
+</div>
+</div>
+<h3 class="font-headline-lg text-white mb-2">AstroVision</h3>
+<p class="font-body-md text-text-dim text-sm mb-4 line-clamp-2">
+                            Advanced deep learning framework for planetary surface mapping and asteroid trajectory prediction.
+                        </p>
+<div class="flex items-center gap-2 mb-6">
+<div class="w-2 h-2 rounded-full bg-tertiary ping-active"></div>
+<span class="font-micro-metadata text-tertiary">PYTHON_CORE</span>
+</div>
+<button class="w-full py-2 border border-border-subtle rounded font-hud-label text-on-surface hover:bg-white/5 transition-colors">ACCESS_SOURCE</button>
+</div>
+</div>
+<!-- Repo 2 -->
+<div class="relative group border border-border-subtle bg-surface-panel backdrop-blur-xl rounded-xl overflow-hidden">
+<div class="h-40 w-full bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-60" data-alt="A futuristic cyber-security dashboard showing intricate data streams and glowing defensive shields. The visual style uses sharp neon lines, digital matrix patterns, and a tech-minimalist aesthetic with deep blacks and emerald greens. The mood is high-stakes and technical, suggesting an advanced AI system monitoring for digital threats." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAFkKfR8jaaFmNgcsj1mnBCfBAfx6OunH64pGiuM-L6GCzLlzaHKfrmbHBBc7pBvAAQRnfn9yfb9VjKGW04b5sRmffrJ-_MN9VdVyFONDNDIOboHSQ18wTHaYC18bAh6gfzfRjtCAmx-d_bWQiONvdIgXKxnlkAZ7LqT5ICIbJQkNXpCUAZHQcLRYvaIk8i1K9WXhVs0NL4krFH8MYMx5hA2CfhYqKh0eUfsTiyen8RbASa1u9DZS6EP1aczAG9uqEelei-HdTbKv9E"/>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-center mb-4">
+<span class="font-micro-metadata px-2 py-1 bg-accent-blue/10 text-accent-blue rounded border border-accent-blue/20">v1.2_BETA</span>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-text-muted text-[18px]">star</span>
+<span class="material-symbols-outlined text-text-muted text-[18px]">fork_right</span>
+</div>
+</div>
+<h3 class="font-headline-lg text-white mb-2">ScamShield</h3>
+<p class="font-body-md text-text-dim text-sm mb-4 line-clamp-2">
+                            Neural network implementation for real-time phishing detection and cryptographic signature verification.
+                        </p>
+<div class="flex items-center gap-2 mb-6">
+<div class="w-2 h-2 rounded-full bg-accent-blue ping-active"></div>
+<span class="font-micro-metadata text-accent-blue">RUST_NATIVE</span>
+</div>
+<button class="w-full py-2 border border-border-subtle rounded font-hud-label text-on-surface hover:bg-white/5 transition-colors">ACCESS_SOURCE</button>
+</div>
+</div>
+<!-- Repo 3 -->
+<div class="relative group border border-border-subtle bg-surface-panel backdrop-blur-xl rounded-xl overflow-hidden">
+<div class="h-40 w-full bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-60" data-alt="An abstract visualization of financial data flows and probabilistic decay patterns. Glowing geometric graphs and nodes represent banking analytics, with a sophisticated color palette of deep grays, vibrant oranges, and soft whites. The aesthetic is clean, analytical, and professional, indicating a high-level technical dashboard for predictive modeling." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBYJZ-Y7LWWcqOs_Lxz6XEYCXtjZ5AcRpggYAz7zdTkUUib69lCbmbG29AQKd7le3CbfjQhOEI_EO-UhFXDnUsXKXVJtfk-9yN0rN7AMgk6IUEb6ouTzDpCz11oCP5ly2mETefWxDVWgotH4V_eQB_v8Lit-Y8fauMZySsKD_WBTqTVrzpr2UoFsN9r2sczB-z3bDiEREGNnTLijlLWp2XW9GSOQukBuj8fs25aiCVkkobYdZT1eyKFpHM-TwlsIna053rDZZS3BgiT"/>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-center mb-4">
+<span class="font-micro-metadata px-2 py-1 bg-accent-orange/10 text-accent-orange rounded border border-accent-orange/20">STABLE_RELEASE</span>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-text-muted text-[18px]">star</span>
+<span class="material-symbols-outlined text-text-muted text-[18px]">fork_right</span>
+</div>
+</div>
+<h3 class="font-headline-lg text-white mb-2">Bank Churn</h3>
+<p class="font-body-md text-text-dim text-sm mb-4 line-clamp-2">
+                            Predictive analytics pipeline using Gradient Boosting to identify high-risk account departures in fintech clusters.
+                        </p>
+<div class="flex items-center gap-2 mb-6">
+<div class="w-2 h-2 rounded-full bg-accent-orange ping-active"></div>
+<span class="font-micro-metadata text-accent-orange">SCIKIT_LEARN</span>
+</div>
+<button class="w-full py-2 border border-border-subtle rounded font-hud-label text-on-surface hover:bg-white/5 transition-colors">ACCESS_SOURCE</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Terminal Output Mockup -->
+<section class="mt-section-gap">
+<div class="border border-border-subtle bg-black/40 backdrop-blur-xl rounded-xl p-4 font-technical-data overflow-hidden shadow-inner">
+<div class="flex items-center gap-2 mb-4 border-b border-border-subtle pb-2">
+<div class="flex gap-1.5">
+<div class="w-2 h-2 rounded-full bg-error"></div>
+<div class="w-2 h-2 rounded-full bg-accent-orange"></div>
+<div class="w-2 h-2 rounded-full bg-tertiary"></div>
+</div>
+<span class="text-text-muted text-[9px] uppercase tracking-widest ml-4">sahil-gaund // terminal-out.log</span>
+</div>
+<div class="space-y-1 text-[11px] leading-relaxed">
+<div class="text-text-muted">[09:24:11] INITIALIZING SYNC_REPOS_LIST...</div>
+<div class="text-tertiary">[SUCCESS] CONNECTION ESTABLISHED WITH GITHUB_API_V4</div>
+<div class="text-white">SCANNING /AstroVision/ - 14.2 MB - 2,104 COMMITS</div>
+<div class="text-white">SCANNING /ScamShield/ - 8.9 MB - 845 COMMITS</div>
+<div class="text-accent-blue">INF: SYSTEM STATUS IS OPTIMAL. REPOS SYNCED.</div>
+<div class="flex items-center gap-2">
+<span class="text-tertiary">sahil-gaund@aether-os:~$</span>
+<span class="text-white animate-pulse">_</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer Shell -->
+<footer class="relative w-full py-8 mt-section-gap border-t border-border-subtle bg-surface-container-low backdrop-blur-md">
+<div class="flex flex-col md:flex-row justify-between items-center px-container-margin-desktop gap-4 max-w-[1440px] mx-auto">
+<div class="font-technical-data text-on-surface uppercase tracking-widest">
+                © 2024 SAHIL_GAUND // AETHER_OS_KERNEL
+            </div>
+<div class="flex gap-8 font-micro-metadata text-micro-metadata uppercase tracking-widest">
+<a class="text-secondary underline hover:opacity-80 transition-all duration-500 hover:tracking-[0.2em]" href="#">GitHub</a>
+<a class="text-text-muted hover:text-on-surface transition-all duration-500 hover:tracking-[0.2em]" href="#">LinkedIn</a>
+<a class="text-text-muted hover:text-on-surface transition-all duration-500 hover:tracking-[0.2em]" href="#">Twitter</a>
+<a class="text-text-muted hover:text-on-surface transition-all duration-500 hover:tracking-[0.2em]" href="#">Kaggle</a>
+</div>
+</div>
+</footer>
+<script>
+        // Micro-interactions and terminal effects
+        document.addEventListener('keydown', (e) => {
+            if (e.metaKey && e.key === 'l') {
+                e.preventDefault();
+                alert('Repository Index Rebuilding...');
+            }
+        });
+
+        // Simple hover glare for repo cards
+        const cards = document.querySelectorAll('.group');
+        cards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                card.style.setProperty('--mouse-x', `${x}px`);
+                card.style.setProperty('--mouse-y', `${y}px`);
+            });
+        });
+    </script>
+</body></html>

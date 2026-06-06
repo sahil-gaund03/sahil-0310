@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Contact // Aether.OS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary": "#4edea3",
+                        "secondary-container": "#03c6b2",
+                        "on-primary-fixed-variant": "#2f3aa3",
+                        "text-dim": "rgba(255, 255, 255, 0.6)",
+                        "surface-bright": "#39393d",
+                        "accent-blue": "#60a5fa",
+                        "secondary-fixed-dim": "#3cddc7",
+                        "on-error": "#690005",
+                        "on-secondary": "#003731",
+                        "inverse-surface": "#e5e1e7",
+                        "on-error-container": "#ffdad6",
+                        "background": "#131317",
+                        "surface-variant": "#353438",
+                        "surface-container-high": "#2a292e",
+                        "secondary-fixed": "#62fae3",
+                        "accent-rose": "#e11d48",
+                        "primary-fixed": "#e0e0ff",
+                        "tertiary-fixed": "#6ffbbe",
+                        "error": "#ffb4ab",
+                        "on-tertiary": "#003824",
+                        "error-container": "#93000a",
+                        "accent-orange": "#fb923c",
+                        "tertiary-container": "#00aa76",
+                        "secondary": "#44e2cd",
+                        "surface-panel": "rgba(10, 10, 12, 0.75)",
+                        "accent-pink": "#f472b6",
+                        "inverse-on-surface": "#313034",
+                        "on-primary-fixed": "#000767",
+                        "surface-container-lowest": "#0e0e11",
+                        "on-tertiary-container": "#003522",
+                        "on-secondary-fixed": "#00201c",
+                        "surface-container": "#201f23",
+                        "on-secondary-container": "#004d44",
+                        "outline-variant": "#454653",
+                        "outline": "#908f9e",
+                        "on-tertiary-fixed-variant": "#005236",
+                        "border-subtle": "rgba(255, 255, 255, 0.08)",
+                        "surface": "#131317",
+                        "on-surface-variant": "#c6c5d5",
+                        "on-surface": "#e5e1e7",
+                        "on-background": "#e5e1e7",
+                        "inverse-primary": "#4953bc",
+                        "text-muted": "rgba(255, 255, 255, 0.2)",
+                        "on-secondary-fixed-variant": "#005047",
+                        "on-tertiary-fixed": "#002113",
+                        "surface-dim": "#131317",
+                        "primary": "#bdc2ff",
+                        "primary-fixed-dim": "#bdc2ff",
+                        "tertiary-fixed-dim": "#4edea3",
+                        "surface-container-low": "#1b1b1f",
+                        "on-primary": "#131e8c",
+                        "primary-container": "#818cf8",
+                        "surface-container-highest": "#353438",
+                        "surface-tint": "#bdc2ff",
+                        "on-primary-container": "#101b8a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-margin-mobile": "16px",
+                        "base": "4px",
+                        "container-margin-desktop": "24px",
+                        "gutter-component": "8px",
+                        "section-gap": "40px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "hero-display": ["Inter"],
+                        "technical-data": ["JetBrains Mono"],
+                        "body-lg": ["Inter"],
+                        "hud-label": ["Inter"],
+                        "micro-metadata": ["JetBrains Mono"],
+                        "headline-lg": ["Inter"],
+                        "hero-display-mobile": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "hero-display": ["72px", {"lineHeight": "1.1", "letterSpacing": "-0.05em", "fontWeight": "600"}],
+                        "technical-data": ["10px", {"lineHeight": "1", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "500"}],
+                        "hud-label": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "micro-metadata": ["9px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "hero-display-mobile": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { background-color: #131317; overflow-x: hidden; }
+        .glass { backdrop-filter: blur(20px); background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); }
+        .scanlines {
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.02), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.02));
+            background-size: 100% 4px, 3px 100%;
+            pointer-events: none;
+        }
+        .vignette {
+            background: radial-gradient(circle at center, transparent 0%, rgba(0,0,0,0.4) 100%);
+            pointer-events: none;
+        }
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        .shimmer-btn::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            animation: shimmer 3s infinite;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        input:focus, textarea:focus {
+            box-shadow: 0 0 10px rgba(189, 194, 255, 0.3);
+            border-color: #bdc2ff !important;
+            outline: none;
+        }
+        .shimmer-bg { background-size: 200% auto; animation: shine 5s linear infinite; }
+        @keyframes shine { to { background-position: 200% center; } }
+    </style>
+</head>
+<body class="text-on-background font-body-md selection:bg-primary selection:text-on-primary">
+<!-- HUD Overlay System -->
+<div class="fixed inset-0 scanlines z-[60]"></div>
+<div class="fixed inset-0 vignette z-[55]"></div>
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 border-b border-border-subtle bg-surface-panel backdrop-blur-xl shadow-[0_0_15px_rgba(189,194,255,0.1)]">
+<div class="flex justify-between items-center px-container-margin-desktop py-4 max-w-[1440px] mx-auto">
+<div class="flex items-center gap-4">
+<span class="font-hero-display-mobile text-headline-lg-mobile tracking-tighter text-primary brightness-125">Aether.OS</span>
+</div>
+<nav class="hidden md:flex gap-8 items-center">
+<a class="font-hud-label text-hud-label text-on-surface-variant hover:text-on-surface transition-colors" href="#">Systems</a>
+<a class="font-hud-label text-hud-label text-on-surface-variant hover:text-on-surface transition-colors" href="#">Archive</a>
+<a class="font-hud-label text-hud-label text-on-surface-variant hover:text-on-surface transition-colors" href="#">Stack</a>
+<a class="font-hud-label text-hud-label text-on-surface-variant hover:text-on-surface transition-colors" href="#">Nodes</a>
+<a class="font-hud-label text-hud-label text-on-surface-variant hover:text-on-surface transition-colors" href="#">Neural</a>
+<a class="font-hud-label text-hud-label text-primary border-b-2 border-primary pb-1" href="#">Link</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors cursor-pointer" data-icon="terminal">terminal</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors cursor-pointer" data-icon="settings_input_component">settings_input_component</button>
+<button class="font-hud-label text-hud-label bg-primary text-on-primary px-4 py-2 rounded-full active:scale-95 duration-100 transition-all hover:brightness-110">Execute_Resume</button>
+</div>
+</div>
+</header>
+<!-- SideNavBar (Hidden on Mobile) -->
+<aside class="fixed left-0 top-0 h-full w-64 z-40 hidden lg:flex flex-col bg-surface-container-lowest backdrop-blur-2xl border-r border-border-subtle p-gutter-component space-y-4 pt-24">
+<div class="px-4 py-2">
+<h2 class="font-hero-display text-headline-lg text-primary leading-none">GAUND_S</h2>
+<p class="font-technical-data text-technical-data text-tertiary mt-1">AI/ML_CORE_v2.0</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="group flex items-center px-4 py-3 gap-3 font-technical-data text-technical-data text-text-dim hover:text-on-surface hover:bg-surface-variant/30 hover:translate-x-1 duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="data_object">data_object</span> Core_System
+            </a>
+<a class="group flex items-center px-4 py-3 gap-3 font-technical-data text-technical-data text-text-dim hover:text-on-surface hover:bg-surface-variant/30 hover:translate-x-1 duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="rocket_launch">rocket_launch</span> Project_Vault
+            </a>
+<a class="group flex items-center px-4 py-3 gap-3 font-technical-data text-technical-data text-text-dim hover:text-on-surface hover:bg-surface-variant/30 hover:translate-x-1 duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="memory">memory</span> Tech_Stack
+            </a>
+<a class="group flex items-center px-4 py-3 gap-3 font-technical-data text-technical-data text-primary bg-primary-container/20 border-r-2 border-primary rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="verified">verified</span> Credential_Link
+            </a>
+<a class="group flex items-center px-4 py-3 gap-3 font-technical-data text-technical-data text-text-dim hover:text-on-surface hover:bg-surface-variant/30 hover:translate-x-1 duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="terminal">terminal</span> Git_Command
+            </a>
+<a class="group flex items-center px-4 py-3 gap-3 font-technical-data text-technical-data text-text-dim hover:text-on-surface hover:bg-surface-variant/30 hover:translate-x-1 duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="contact_mail">contact_mail</span> Comms_Link
+            </a>
+<a class="group flex items-center px-4 py-3 gap-3 font-technical-data text-technical-data text-text-dim hover:text-on-surface hover:bg-surface-variant/30 hover:translate-x-1 duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span> ATS_Data
+            </a>
+<a class="group flex items-center px-4 py-3 gap-3 font-technical-data text-technical-data text-text-dim hover:text-on-surface hover:bg-surface-variant/30 hover:translate-x-1 duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="timeline">timeline</span> Milestones
+            </a>
+</nav>
+<div class="p-4 border-t border-border-subtle space-y-2">
+<button class="w-full flex items-center justify-center gap-2 py-3 bg-tertiary/10 text-tertiary border border-tertiary/30 rounded-lg font-technical-data text-technical-data hover:bg-tertiary hover:text-on-tertiary transition-all">
+<span class="material-symbols-outlined text-sm" data-icon="hub">hub</span> Neural_Sync
+            </button>
+<div class="flex justify-between pt-2">
+<span class="material-symbols-outlined text-text-muted hover:text-on-surface cursor-pointer" data-icon="settings">settings</span>
+<span class="material-symbols-outlined text-text-muted hover:text-on-surface cursor-pointer" data-icon="power_settings_new">power_settings_new</span>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="relative min-h-screen pt-24 pb-12 lg:pl-64 px-container-margin-mobile md:px-container-margin-desktop overflow-hidden">
+<!-- Ambient Background Element -->
+<div class="absolute top-[-10%] right-[-10%] w-[500px] h-[500px] bg-primary/10 blur-[120px] rounded-full pointer-events-none"></div>
+<div class="absolute bottom-[-10%] left-[-5%] w-[400px] h-[400px] bg-tertiary/5 blur-[100px] rounded-full pointer-events-none"></div>
+<div class="max-w-6xl mx-auto relative z-10">
+<!-- Hero Section -->
+<section class="mb-section-gap">
+<div class="flex flex-col gap-2 mb-4">
+<span class="font-technical-data text-technical-data text-tertiary tracking-[0.3em] uppercase">SYSTEM_INIT // ESTABLISH_CONNECTION</span>
+<h1 class="font-hero-display text-hero-display-mobile md:text-hero-display leading-tight">
+                        Let's Build <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">Intelligent Systems</span>
+</h1>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
+                    Currently seeking 2025 AI/ML Engineering internships. Open for collaboration on large-scale neural architectures, kernel-level optimizations, and future-stack R&amp;D.
+                </p>
+</section>
+<!-- Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- Contact Form (Glass Panel) -->
+<div class="lg:col-span-7 glass rounded-2xl p-8 relative overflow-hidden group">
+<div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary to-transparent opacity-50"></div>
+<div class="flex items-center gap-3 mb-8">
+<div class="w-2 h-2 rounded-full bg-primary animate-ping"></div>
+<h3 class="font-headline-lg text-headline-lg">Direct_Interface</h3>
+</div>
+<form class="space-y-6" id="contact-form">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="font-hud-label text-hud-label text-on-surface-variant px-1">IDENTITY_NAME</label>
+<input class="w-full bg-white/5 border border-border-subtle rounded-lg px-4 py-3 font-technical-data text-body-md text-on-surface focus:ring-0 transition-all placeholder:text-text-muted" placeholder="e.g. Alan Turing" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="font-hud-label text-hud-label text-on-surface-variant px-1">RETURN_ADDRESS_EMAIL</label>
+<input class="w-full bg-white/5 border border-border-subtle rounded-lg px-4 py-3 font-technical-data text-body-md text-on-surface focus:ring-0 transition-all placeholder:text-text-muted" placeholder="name@domain.tech" type="email"/>
+</div>
+</div>
+<div class="space-y-2">
+<label class="font-hud-label text-hud-label text-on-surface-variant px-1">TRANSMISSION_SUBJECT</label>
+<input class="w-full bg-white/5 border border-border-subtle rounded-lg px-4 py-3 font-technical-data text-body-md text-on-surface focus:ring-0 transition-all placeholder:text-text-muted" placeholder="Project collaboration / Internship inquiry" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="font-hud-label text-hud-label text-on-surface-variant px-1">ENCODED_MESSAGE</label>
+<textarea class="w-full bg-white/5 border border-border-subtle rounded-lg px-4 py-3 font-technical-data text-body-md text-on-surface focus:ring-0 transition-all placeholder:text-text-muted resize-none" placeholder="Begin typing your transmission..." rows="5"></textarea>
+</div>
+<div class="pt-4 flex items-center justify-between">
+<div class="flex items-center gap-4 text-micro-metadata font-micro-metadata text-text-muted">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[12px]" data-icon="lock">lock</span> Encrypted</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[12px]" data-icon="done_all">done_all</span> Auto-Save</span>
+</div>
+<button class="shimmer-btn relative overflow-hidden bg-primary text-on-primary px-8 py-4 rounded-full font-hud-label text-hud-label flex items-center gap-3 active:scale-95 transition-all shadow-[0_0_20px_rgba(189,194,255,0.3)] hover:brightness-110" onclick="showToast()" type="button">
+                                Send Message
+                                <span class="material-symbols-outlined" data-icon="send">send</span>
+</button>
+</div>
+</form>
+</div>
+<!-- Connect Cards -->
+<div class="lg:col-span-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-1 gap-6">
+<!-- Social Cards -->
+<a class="glass group p-6 rounded-2xl flex items-center justify-between hover:bg-white/10 transition-all hover:translate-x-2" href="#">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-surface-variant flex items-center justify-center border border-border-subtle group-hover:border-primary transition-colors">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="code">code</span>
+</div>
+<div>
+<h4 class="font-hud-label text-hud-label text-on-surface">GitHub</h4>
+<p class="font-micro-metadata text-micro-metadata text-text-muted">/sahil-gaund</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-text-muted group-hover:text-primary transition-colors" data-icon="north_east">north_east</span>
+</a>
+<a class="glass group p-6 rounded-2xl flex items-center justify-between hover:bg-white/10 transition-all hover:translate-x-2" href="#">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-surface-variant flex items-center justify-center border border-border-subtle group-hover:border-accent-blue transition-colors">
+<span class="material-symbols-outlined text-accent-blue text-3xl" data-icon="group">group</span>
+</div>
+<div>
+<h4 class="font-hud-label text-hud-label text-on-surface">LinkedIn</h4>
+<p class="font-micro-metadata text-micro-metadata text-text-muted">/in/sahilgaund</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-text-muted group-hover:text-accent-blue transition-colors" data-icon="north_east">north_east</span>
+</a>
+<!-- Contact Placeholders -->
+<div class="glass p-6 rounded-2xl space-y-4">
+<div class="flex items-center justify-between border-b border-border-subtle pb-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-tertiary" data-icon="alternate_email">alternate_email</span>
+<span class="font-technical-data text-technical-data text-on-surface-variant">sahil@aether-os.dev</span>
+</div>
+<button class="font-micro-metadata text-micro-metadata uppercase tracking-widest text-text-muted hover:text-on-surface">Copy</button>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-accent-orange" data-icon="location_on">location_on</span>
+<span class="font-technical-data text-technical-data text-on-surface-variant">Remote // GMT+5:30</span>
+</div>
+<span class="w-2 h-2 rounded-full bg-tertiary shadow-[0_0_8px_#4edea3]"></span>
+</div>
+</div>
+<!-- Resume Card -->
+<div class="relative rounded-2xl overflow-hidden aspect-video group">
+<img class="absolute inset-0 w-full h-full object-cover grayscale opacity-40 group-hover:opacity-60 transition-opacity duration-700" data-alt="A high-fidelity digital interface displaying complex neural network diagrams and floating data clusters. The background is a deep obsidian space with neon cyan and violet highlights, evoking a sense of advanced artificial intelligence and future technology. Soft geometric glows and technical data overlays create a sophisticated technical aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_tsGZ9hzzNTw5RAmtfBAzcgffp1eFYYnxF6g2B9UPzbkXxYLe-aqT2UxTpbT9fRtzwfQWh7DaZG3pkoHz2YJgdqT6ESntPpK8V9xNK0UvOl5nKXMxIEHaxq5yVJXk_m_tiLoZLr_CNThVDRvkLMC_rnV58JS_27ZGvUxDi7A37hvkRGcZaaVhwtYqf2Rze0kMvXBMKaGslUETE8o9VTTUiiXeutuCQGWuEnIw2j3EnlDwnPKn1YqoUsv8N3RDpA8-2bALAd4XszM2"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background to-transparent"></div>
+<div class="absolute inset-0 p-6 flex flex-col justify-end">
+<span class="font-micro-metadata text-micro-metadata text-primary uppercase mb-1">Dossier_Export</span>
+<h4 class="font-headline-lg text-headline-lg mb-4">Latest CV_2024.pdf</h4>
+<button class="w-full py-3 bg-white/10 backdrop-blur-md border border-white/20 rounded-lg flex items-center justify-center gap-2 font-hud-label text-hud-label hover:bg-white/20 transition-all">
+<span class="material-symbols-outlined" data-icon="download">download</span>
+                                Fetch Document
+                            </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Success Toast (Hidden by default) -->
+<div class="fixed bottom-8 right-8 z-[100] translate-y-24 opacity-0 transition-all duration-500 pointer-events-none" id="success-toast">
+<div class="glass bg-surface-container-high px-6 py-4 rounded-xl border-tertiary/50 flex items-center gap-4 shadow-[0_20px_40px_rgba(0,0,0,0.4)]">
+<div class="w-10 h-10 rounded-full bg-tertiary/20 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined" data-icon="task_alt">task_alt</span>
+</div>
+<div>
+<p class="font-hud-label text-hud-label text-on-surface">Transmission Successful</p>
+<p class="font-micro-metadata text-micro-metadata text-text-muted">Message packet delivered to Aether_Core</p>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<footer class="relative w-full py-8 mt-section-gap border-t border-border-subtle bg-surface-container-low backdrop-blur-md z-10">
+<div class="flex flex-col md:flex-row justify-between items-center px-container-margin-desktop gap-4 max-w-[1440px] mx-auto">
+<p class="font-micro-metadata text-micro-metadata uppercase tracking-widest text-text-muted">© 2024 SAHIL_GAUND // AETHER_OS_KERNEL</p>
+<div class="flex gap-8">
+<a class="font-micro-metadata text-micro-metadata uppercase tracking-widest text-text-muted hover:text-on-surface transition-opacity duration-500 hover:tracking-[0.2em]" href="#">GitHub</a>
+<a class="font-micro-metadata text-micro-metadata uppercase tracking-widest text-text-muted hover:text-on-surface transition-opacity duration-500 hover:tracking-[0.2em]" href="#">LinkedIn</a>
+<a class="font-micro-metadata text-micro-metadata uppercase tracking-widest text-text-muted hover:text-on-surface transition-opacity duration-500 hover:tracking-[0.2em]" href="#">Twitter</a>
+<a class="font-micro-metadata text-micro-metadata uppercase tracking-widest text-text-muted hover:text-on-surface transition-opacity duration-500 hover:tracking-[0.2em]" href="#">Kaggle</a>
+</div>
+</div>
+</footer>
+<script>
+        function showToast() {
+            const toast = document.getElementById('success-toast');
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+            
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+                toast.classList.remove('translate-y-0', 'opacity-100');
+            }, 5000);
+        }
+
+        // HUD Interactive sound mock-up / Mouse trails
+        document.addEventListener('mousemove', (e) => {
+            // Optional subtle visual following effect
+        });
+
+        // Simple form validation visual
+        const inputs = document.querySelectorAll('input, textarea');
+        inputs.forEach(input => {
+            input.addEventListener('blur', () => {
+                if(input.value) {
+                    input.style.borderColor = 'rgba(78, 222, 163, 0.4)';
+                } else {
+                    input.style.borderColor = 'rgba(255, 255, 255, 0.08)';
+                }
+            });
+        });
+    </script>
+</body></html>
