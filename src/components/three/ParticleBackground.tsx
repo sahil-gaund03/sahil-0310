@@ -22,7 +22,7 @@ export const ParticleBackground: React.FC = () => {
 
     const CONFIG = {
       particleCount: particleCount,
-      cameraZ: isMobile ? 40 : 28,
+      cameraZ: isMobile ? 32 : 28,
       bgColor: 0x030305
     };
 
@@ -55,6 +55,11 @@ export const ParticleBackground: React.FC = () => {
     renderer.toneMapping = THREE.CineonToneMapping;
     renderer.toneMappingExposure = 1.2;
     container.appendChild(renderer.domElement);
+
+    console.log("ParticleBackground mounted");
+    console.log("isMobile:", isMobile);
+    console.log("particleCount:", particleCount);
+    console.log("renderer capabilities:", renderer.capabilities);
 
     const scene = new THREE.Scene();
     scene.fog = new THREE.FogExp2(CONFIG.bgColor, 0.015);
@@ -126,6 +131,7 @@ export const ParticleBackground: React.FC = () => {
       uniform float uHandLeftState;
       uniform float uHandRightState;
       uniform float uAudio;
+      uniform float uSizeMultiplier;
       
       attribute vec3 aRandom;
       attribute float aIndex;
@@ -265,7 +271,7 @@ export const ParticleBackground: React.FC = () => {
         }
 
         vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
-        gl_PointSize = (1.5 + aRandom.y * 2.0 + uAudio * 5.0) * (30.0 / -mvPosition.z);
+        gl_PointSize = (1.5 + aRandom.y * 2.0 + uAudio * 5.0) * (30.0 / -mvPosition.z) * uSizeMultiplier;
         gl_Position = projectionMatrix * mvPosition;
         
         vDist = length(pos);
@@ -278,6 +284,8 @@ export const ParticleBackground: React.FC = () => {
     const particleFragmentShader = `
       uniform vec3 uColor1;
       uniform vec3 uColor2;
+      uniform float uOpacityMultiplier;
+      uniform float uColorIntensity;
       varying vec3 vColor;
       varying float vAlpha;
       varying float vDist;
@@ -291,7 +299,12 @@ export const ParticleBackground: React.FC = () => {
         glow = pow(glow, 1.5);
 
         vec3 col = mix(uColor1, uColor2, smoothstep(-20.0, 20.0, vColor.x + vColor.y));
-        gl_FragColor = vec4(col, vAlpha * glow);
+        col *= uColorIntensity;
+        
+        float alpha = vAlpha * glow * uOpacityMultiplier;
+        alpha = min(alpha, 1.0);
+        
+        gl_FragColor = vec4(col, alpha);
       }
     `;
 
@@ -326,7 +339,10 @@ export const ParticleBackground: React.FC = () => {
         uHandRightState: { value: 0 },
         uAudio: { value: 0 },
         uColor1: { value: palettes[0].c1.clone() },
-        uColor2: { value: palettes[0].c2.clone() }
+        uColor2: { value: palettes[0].c2.clone() },
+        uSizeMultiplier: { value: isMobile ? 2.4 : 1.0 },
+        uOpacityMultiplier: { value: isMobile ? 2.2 : 1.0 },
+        uColorIntensity: { value: isMobile ? 1.8 : 1.0 }
       },
       vertexShader: particleVertexShader,
       fragmentShader: particleFragmentShader,
@@ -519,15 +535,18 @@ export const ParticleBackground: React.FC = () => {
   }, []);
 
   return (
-    <div
-      id="canvas-container"
-      ref={containerRef}
-      className="fixed inset-0 z-0 bg-[#030305] pointer-events-none select-none block overflow-hidden"
-      style={{
-        width: '100vw',
-        height: '100dvh',
-        minHeight: '100vh',
-      }}
-    />
+    <>
+      <div className="mobile-nebula-glow block md:hidden" />
+      <div
+        id="canvas-container"
+        ref={containerRef}
+        className="fixed inset-0 z-0 bg-[#030305] pointer-events-none select-none block overflow-hidden"
+        style={{
+          width: '100vw',
+          height: '100dvh',
+          minHeight: '100vh',
+        }}
+      />
+    </>
   );
 };

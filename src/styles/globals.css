@@ -117,3 +117,17 @@
   height: 100% !important;
 }
 
+/* Fallback mobile nebula glow for devices with weak/unsupported WebGL/bloom */
+.mobile-nebula-glow {
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 45% 28%, rgba(129, 140, 248, 0.2), transparent 45%),
+    radial-gradient(circle at 35% 38%, rgba(45, 212, 191, 0.22), transparent 45%),
+    radial-gradient(circle at 60% 45%, rgba(225, 29, 72, 0.12), transparent 40%);
+  z-index: 1; /* Above canvas, below page content */
+  pointer-events: none;
+  mix-blend-mode: screen; /* Additive blend with canvas particles */
+}
+
+

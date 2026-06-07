@@ -37,8 +37,8 @@ export const App: React.FC = () => {
       <ParticleBackground />
 
       {/* Global Sci-Fi Aesthetic Overlays */}
-      <div className="scanlines pointer-events-none fixed inset-0 z-40 opacity-30 mix-blend-overlay"></div>
-      <div className="vignette pointer-events-none fixed inset-0 z-45"></div>
+      <div className="scanlines pointer-events-none fixed inset-0 z-40 opacity-[0.16] md:opacity-30 mix-blend-overlay"></div>
+      <div className="vignette pointer-events-none fixed inset-0 z-45 opacity-65 md:opacity-100"></div>
 
       {/* Navigation (Persistent) */}
       <Navbar />
