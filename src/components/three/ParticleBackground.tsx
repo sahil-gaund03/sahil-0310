@@ -15,9 +15,13 @@ export const ParticleBackground: React.FC = () => {
 
     const container = containerRef.current;
     const isMobile = window.innerWidth < 768;
+    const isTablet = window.innerWidth >= 768 && window.innerWidth < 1024;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const particleCount = isMobile ? 22000 : isTablet ? 55000 : 100000;
 
     const CONFIG = {
-      particleCount: isMobile ? 65000 : 120000,
+      particleCount: particleCount,
       cameraZ: isMobile ? 40 : 28,
       bgColor: 0x030305
     };
@@ -46,8 +50,8 @@ export const ParticleBackground: React.FC = () => {
       depth: true
     });
 
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, isMobile ? 1.25 : 2));
+    renderer.setSize(window.innerWidth, window.innerHeight, false);
     renderer.toneMapping = THREE.CineonToneMapping;
     renderer.toneMappingExposure = 1.2;
     container.appendChild(renderer.domElement);
@@ -63,8 +67,8 @@ export const ParticleBackground: React.FC = () => {
     const renderScene = new RenderPass(scene, camera);
     const bloomPass = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 1.5, 0.4, 0.85);
     bloomPass.threshold = 0.1;
-    bloomPass.strength = 1.0;
-    bloomPass.radius = 0.8;
+    bloomPass.strength = isMobile ? 0.45 : 1.0;
+    bloomPass.radius = isMobile ? 0.4 : 0.8;
 
     const outputShader = {
       uniforms: {
@@ -386,35 +390,53 @@ export const ParticleBackground: React.FC = () => {
       link.click();
     };
 
-    // Mouse Fallback
+    // Mouse Fallback with reduced motion check
     const onMouseMove = (e: MouseEvent) => {
       if (STATE.hands.active) return;
+      const factor = prefersReducedMotion ? 0.25 : 1.0;
       const x = (e.clientX / window.innerWidth) * 2 - 1;
       const y = -(e.clientY / window.innerHeight) * 2 + 1;
-      STATE.hands.right.target.set(x * 30, y * 20, 0);
+      STATE.hands.right.target.set(x * 30 * factor, y * 20 * factor, 0);
+    };
+
+    // Touch support for mobile interaction
+    const handleTouchMove = (e: TouchEvent) => {
+      if (STATE.hands.active || e.touches.length === 0) return;
+      const touch = e.touches[0];
+      const factor = prefersReducedMotion ? 0.25 : 1.0;
+      const x = (touch.clientX / window.innerWidth) * 2 - 1;
+      const y = -(touch.clientY / window.innerHeight) * 2 + 1;
+      STATE.hands.right.target.set(x * 30 * factor, y * 20 * factor, 0);
     };
 
     window.addEventListener('mousemove', onMouseMove);
+    window.addEventListener('touchmove', handleTouchMove, { passive: true });
 
-    const onResize = () => {
-      camera.aspect = window.innerWidth / window.innerHeight;
+    const handleResize = () => {
+      const width = window.innerWidth;
+      const height = window.innerHeight;
+
+      camera.aspect = width / height;
       camera.updateProjectionMatrix();
-      renderer.setSize(window.innerWidth, window.innerHeight);
-      composer.setSize(window.innerWidth, window.innerHeight);
+
+      renderer.setSize(width, height, false);
+      composer.setSize(width, height);
       
-      const newIsMobile = window.innerWidth < 768;
+      const newIsMobile = width < 768;
       CONFIG.cameraZ = newIsMobile ? 40 : 28;
     };
 
-    window.addEventListener('resize', onResize);
+    window.addEventListener('resize', handleResize);
+    window.addEventListener('orientationchange', handleResize);
 
     // --- ANIMATION LOOP ---
     const clock = new THREE.Clock();
     let animationFrameId: number;
+    let useComposer = true;
 
     const animate = () => {
       animationFrameId = requestAnimationFrame(animate);
-      const delta = clock.getDelta();
+      const delta = clock.getDelta() * (prefersReducedMotion ? 0.25 : 1.0);
       STATE.time += delta;
 
       // Simulated Audio level pulsing
@@ -457,14 +479,24 @@ export const ParticleBackground: React.FC = () => {
 
       // Camera Sway (Subtle idle movement)
       if (!STATE.hands.active) {
-        const zTarget = CONFIG.cameraZ + Math.sin(STATE.time * 0.5) * 2;
+        const zTarget = CONFIG.cameraZ + Math.sin(STATE.time * 0.5) * (prefersReducedMotion ? 0.5 : 2);
         camera.position.z += (zTarget - camera.position.z) * 0.02;
-        camera.position.x = Math.sin(STATE.time * 0.2) * 2;
-        camera.position.y = Math.cos(STATE.time * 0.15) * 2;
+        camera.position.x = Math.sin(STATE.time * 0.2) * (prefersReducedMotion ? 0.5 : 2);
+        camera.position.y = Math.cos(STATE.time * 0.15) * (prefersReducedMotion ? 0.5 : 2);
         camera.lookAt(0, 0, 0);
       }
 
-      composer.render();
+      if (useComposer) {
+        try {
+          composer.render();
+        } catch (err) {
+          console.warn("Postprocessing failed, falling back to basic rendering:", err);
+          useComposer = false;
+          renderer.render(scene, camera);
+        }
+      } else {
+        renderer.render(scene, camera);
+      }
     };
 
     animate();
@@ -473,7 +505,9 @@ export const ParticleBackground: React.FC = () => {
     return () => {
       cancelAnimationFrame(animationFrameId);
       window.removeEventListener('mousemove', onMouseMove);
-      window.removeEventListener('resize', onResize);
+      window.removeEventListener('touchmove', handleTouchMove);
+      window.removeEventListener('resize', handleResize);
+      window.removeEventListener('orientationchange', handleResize);
       if (container.contains(renderer.domElement)) {
         container.removeChild(renderer.domElement);
       }
@@ -488,7 +522,12 @@ export const ParticleBackground: React.FC = () => {
     <div
       id="canvas-container"
       ref={containerRef}
-      className="fixed inset-0 z-0 bg-[#030305] pointer-events-none select-none"
+      className="fixed inset-0 z-0 bg-[#030305] pointer-events-none select-none block overflow-hidden"
+      style={{
+        width: '100vw',
+        height: '100dvh',
+        minHeight: '100vh',
+      }}
     />
   );
 };

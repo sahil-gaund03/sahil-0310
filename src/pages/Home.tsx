@@ -38,7 +38,7 @@ export const Home: React.FC = () => {
   };
 
   return (
-    <PageShell className="min-h-[100vh] flex flex-col justify-center pt-24 pb-[180px] md:pb-[160px]">
+    <PageShell className="min-h-[100vh] min-h-[100dvh] flex flex-col justify-center pt-24 pb-[180px] md:pb-[160px]">
       
       {/* Main Hero Container */}
       <div className="relative z-10 flex flex-col items-center justify-center text-center max-w-5xl mx-auto px-4 my-auto select-none">
